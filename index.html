@@ -204,7 +204,8 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
 <div class="wrap">
   <header class="top">
     <h1>Your path to Claude Certified Architect</h1>
-    <p class="lede">A study plan for the CCAR-F exam, built for an engineer who uses Claude Code daily and wants to move from using agents to designing them. Select any step to see what to read, take a short quiz, and mark your progress.</p>
+    <p class="lede">A study plan for the CCAR-F exam, built for an engineer who uses Claude Code daily and wants to move from using agents to designing them. It follows the official exam guide (v1.1, November 2026): five domains, 30 task statements and six scenarios. Select any step to see what to read, take a short quiz, and mark your progress.</p>
+    <p class="lede" id="est"></p>
 
     <div class="stats" aria-live="polite">
       <div class="statline">
@@ -219,9 +220,11 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
             <option value="3">3 hours</option>
             <option value="4">4 hours</option>
             <option value="5">5 hours</option>
+            <option value="6">6 hours</option>
             <option value="8">8 hours</option>
             <option value="10">10 hours</option>
             <option value="15">15 hours</option>
+            <option value="20">20 hours</option>
           </select>
         </label>
         <div class="legend" aria-label="Legend">
@@ -245,7 +248,7 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
   <main id="tree" class="tree"></main>
 
   <footer>
-    Hours and week ranges are rough estimates that assume 4 hours a week, based on what people who passed have reported. Reading lists favor official Anthropic courses and docs, then Anthropic engineering posts, then community guides, which are labeled as such and are not official. The quizzes are original practice questions written for this roadmap, not real exam questions. The official exam guide is the authority on what is tested, and docs pages change, so use the site search if a link has moved. This page is not affiliated with Anthropic. Progress and quiz scores are saved in this browser only.
+    Hours are doing time, not watching time: they include building the exercises and reviewing every mistake. They assume an engineer who uses Claude Code daily but has not yet built Agent SDK systems, so skim or mark done what you already know. Domains, task statements and scenarios follow the official exam guide v1.1 (November 2026), which is the authority and can change; check your Partner Academy page for registration rules, fees and retake policy. Reading lists favor official Anthropic courses and docs, then Anthropic engineering posts, then community guides and pass reports, which are labeled as such and are self-reported and not official. The quizzes are original practice questions written for this roadmap, not real exam questions, and they are easier than the real exam, so also use unseen practice exams. Docs pages change, so use the site search if a link has moved. This page is not affiliated with Anthropic. Progress and quiz scores are saved in this browser only.
   </footer>
 </div>
 
@@ -266,283 +269,2719 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
     d4:{n:"Prompt engineering and structured output",w:20,i:4},
     d5:{n:"Context management and reliability",w:15,i:5}
   };
-  var KIND = {course:"Course",docs:"Official docs",eng:"Anthropic engineering",guide:"Exam guide",comm:"Community",prac:"Practice exams",portal:"Exam portal"};
-
-  var SK="https://anthropic.skilljar.com/";
-  var CC="https://code.claude.com/docs/en/";
-  var PL="https://platform.claude.com/docs/en/";
-  var MCP="https://modelcontextprotocol.io/docs/learn/";
-  var ENG="https://www.anthropic.com/engineering/";
-  var PEARSON={l:"Pearson VUE: Anthropic exams",u:"https://www.pearsonvue.com/us/en/anthropic.html",k:"portal"};
-  var FAQ={l:"Partner Academy certification FAQ",u:"https://anthropic-partners.skilljar.com/page/faq-certifications",k:"portal"};
-  var ACCESS={l:"Access request (attestation form)",u:"https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request",k:"portal"};
-  var CERT={l:"CCAR-F certification page (exam guide, booking, payment)",u:"https://anthropic.skilljar.com/claude-certified-architect-foundations-certification",k:"portal"};
-  var PREP={l:"Partner Academy: certification exam prep courses",u:"https://anthropic-partners.skilljar.com/page/claude-certification-exam-prep-courses",k:"portal"};
-  var BOOKING={l:"How to book the CCAR-F exam, step by step",u:"https://tutorialsdojo.com/how-to-book-ccar-f-exam/",k:"comm"};
+  var KIND = {course:"Course",docs:"Official docs",eng:"Anthropic engineering",guide:"Exam guide",comm:"Community",prac:"Practice exams",portal:"Exam portal",rep:"Pass report"};
 
   var PHASES = [
-    {id:"p0",title:"Kickoff",sub:"Access, exam guide and a gap list",weeks:"Week 1",
-     desc:"Get set up and learn exactly what is tested. Your organization is in the Claude Partner Network, so the work here is confirming your own access and reading the exam guide before you study anything else.",
-     items:[
-      {id:"p0a",t:"Confirm your exam access",h:0.5,dom:[],
-       d:"Your organization is a Claude Partner, so you should be eligible. Sign in to the certification page with your partner-company email (a personal email will not get access) and read what it says about the process. The order matters: you finish four prerequisite courses first, then submit an access attestation, wait for a confirmation email, and only then pay and book. Also ask your admin which partner tier your company is on, because the fee depends on it.",
-       tips:["The four prerequisite courses are Claude Code in Action, Introduction to Agent Skills, Building with the Claude API and Introduction to Model Context Protocol. All four are already in this roadmap.","Fee: Anthropic’s FAQ lists $125 before discounts, and says Select, Preferred and Global Premier partners get 50% off automatically at checkout, while Registered-tier partners pay full price.","Anthropic Academy courses are free and need only an email sign-up."],
-       res:[Object.assign({n:"Start here. Sign in with your partner-company email. This page holds the exam guide, booking and payment."},CERT),Object.assign({n:"You submit this only after the four prerequisite courses."},ACCESS),Object.assign({n:"Step-by-step walkthrough of the whole access and booking flow."},BOOKING),Object.assign({n:"Rules, pricing tiers and eligibility questions."},FAQ),Object.assign({n:"Anthropic’s exam program page."},PEARSON),{l:"Partner Academy: all courses",u:"https://anthropic-partners.skilljar.com/page/all-courses",k:"portal",n:"Your partner login may show the courses grouped into learning paths."}],
-       qz:[
-        {q:"Who can currently register for the CCAR-F exam?",o:["Anyone with an Anthropic API key","Employees of organizations in the Claude Partner Network","Only Anthropic employees","Anyone who finished Claude 101"],a:1,e:"Access is currently limited to eligible people at Claude Partner Network organizations, with Anthropic making the final call. Confirm your own account has access."},
-        {q:"What is the correct order to get CCAR-F exam access?",o:["Pay for the exam, then take the prerequisite courses","Complete the four prerequisite courses, submit the access attestation, wait for the confirmation email, then book and pay","Submit the attestation first and skip the courses","Book with a test center, then request access"],a:1,e:"The four prerequisite courses come first. Then you submit the attestation with your partner-company email, receive a confirmation email, and only then book and pay."},
-        {q:"What result do you need to pass CCAR-F?",o:["A scaled score of 720 on a 100 to 1000 scale","70% of questions correct","A scaled score of 800","Completing all Academy courses"],a:0,e:"The pass mark is a scaled 720 out of 1000. Anthropic does not publish how raw answers convert to the scaled score, so 720 does not map to an exact percentage."}
-       ]},
-      {id:"p0b",t:"Read the official exam guide",h:2,dom:["d1","d2","d3","d4","d5"],
-       d:"Sign in to the certification page with your partner email, download the exam guide PDF, and read it once end to end. It lists 5 domains, 30 task statements and 6 production scenarios. Four of the six scenarios are drawn at random in each sitting, so you need to know all of them.",
-       tips:["People who passed call it long and repetitive. Summarizing it in a notes tool helps.","Re-read the scenarios again in the last phase."],
-       res:[Object.assign({n:"Start here. The exam guide PDF is downloadable from this page."},CERT),{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Clear domain-by-domain summary with the six scenarios mapped to domains."},{l:"What the 30 task statements are",u:"https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",k:"comm",n:"How to read task statements and study from them."}],
-       qz:[
-        {q:"How is the CCAR-F blueprint organized?",o:["3 domains and 12 task statements","5 domains and 30 task statements","7 domains and 25 task statements","5 domains and 60 task statements"],a:1,e:"The exam has five weighted domains and 30 task statements, and the 60 scenario-based questions map to them."},
-        {q:"How do the production scenarios appear in your sitting?",o:["All six are shown","You choose which two to answer","Four of the six are drawn at random","Only one is used"],a:2,e:"Four scenarios are drawn from a pool of six, so you cannot skip studying any of them."},
-        {q:"Which domain carries the largest share of the exam?",o:["Tool design and MCP integration","Claude Code configuration","Context management and reliability","Agentic architecture and orchestration"],a:3,e:"Agentic architecture and orchestration is the largest domain at 27%."}
-       ]},
-      {id:"p0c",t:"Rate yourself on each task statement",h:0.5,dom:["d1","d2","d3","d4","d5"],
-       d:"For each of the 30 task statements, write one sentence describing what a correct answer looks like. Mark the ones you cannot write. That list tells you where to spend time in the next phases.",
-       tips:["Expect your gaps in agent design and MCP, and your strengths in Claude Code usage."],
-       res:[Object.assign({n:"The official guide lists all 30 task statements. Use it as your checklist."},CERT),{l:"What the 30 task statements are",u:"https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",k:"comm",n:"A task-statement-first study method."},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Use it to sanity-check your gap list."}],
-       qz:[
-        {q:"Which two domains together make up 47% of the exam?",o:["Tool design and MCP, and context and reliability","Prompting, and context and reliability","Agentic architecture, and Claude Code configuration","Claude Code configuration, and prompting"],a:2,e:"Agentic architecture (27%) plus Claude Code configuration (20%) equals 47%."},
-        {q:"Which domain is the smallest?",o:["Context management and reliability (15%)","Tool design and MCP (18%)","Prompting and structured output (20%)","Claude Code configuration (20%)"],a:0,e:"Context management and reliability is 15%. It is small, but reliability ideas show up inside every scenario."},
-        {q:"Your self-rating shows a weak spot in a 15% domain and another in the 27% domain. With limited time, what is the most sensible start?",o:["The 27% domain, because it carries more points","The 15% domain, because it is smaller","Neither, until you take a mock exam","Whichever has fewer task statements"],a:0,e:"Weight matters most when time is short. The larger domain is worth more questions, and its topics also feed the other domains."}
-       ]}
-     ]},
-    {id:"p1",title:"Claude Code, beyond prompting",sub:"Configuration and workflows",weeks:"Weeks 2 to 4",
-     desc:"You already use Claude Code every day, so this is the quickest domain to turn into points. The goal is to move from prompting and plan mode to configuring the tool deliberately: memory files, permissions, hooks, skills, subagents and headless runs.",
-     items:[
-      {id:"p1a",t:"Course: Claude Code in Action",h:3,dom:["d3"],
-       d:"Free Anthropic Academy course. The current version covers steering long sessions (plan mode, directed compaction, rewind), writing a lean CLAUDE.md, skills, permission modes, hooks, scheduled and headless runs, GitHub Actions and code review, and verifying unsupervised work. The earlier version was shorter, so check the lesson list.",
-       tips:["Skim what you already do daily and slow down on configuration lessons.","This course is one of the four prerequisites for exam access. Make sure it shows as complete in your Skilljar account."],
-       res:[{l:"Claude Code in Action",u:SK+"claude-code-in-action",k:"course",n:"Start here. Closest match to the Claude Code domain."},{l:"Permission modes and plan mode",u:CC+"permission-modes",k:"docs",n:"What each mode allows and when to use plan mode."}],
-       qz:[
-        {q:"You are about to start a multi-file refactor you have not fully scoped. Which Claude Code approach fits best?",o:["Auto-accept edits and iterate","Use plan mode so Claude proposes an approach before it edits","Run it headless in CI","Add a hook that formats files"],a:1,e:"Plan mode analyzes first and proposes a plan before any edits, which suits larger changes spanning several files."},
-        {q:"A long session is cluttered with old tool output and the quality is dropping. What helps most?",o:["Restart and re-explain everything with no summary","Disable CLAUDE.md","Direct a compaction so the summary keeps what matters","Raise the model temperature"],a:2,e:"Directing compaction (telling it what to keep) shrinks the context while preserving the decisions and facts that still matter."},
-        {q:"A run went unattended for hours. How much should you verify the result?",o:["Not at all if there were no errors","Only read the final message","Skip tests because Claude already ran them","In proportion to how little you watched it"],a:3,e:"The less you supervised, the more independent verification you need, such as real test results rather than Claude’s own claim of success."}
-       ]},
-      {id:"p1b",t:"Course: Introduction to Agent Skills",h:2,dom:["d3"],
-       d:"Free Anthropic Academy course on building, configuring and sharing skills, how they differ from CLAUDE.md, hooks and subagents, and how to troubleshoot skills that do not trigger.",tips:["This course is one of the four prerequisites for exam access. Make sure it shows as complete in your Skilljar account."],
-       res:[{l:"Introduction to agent skills",u:SK+"introduction-to-agent-skills",k:"course",n:"Start here."},{l:"Skills reference",u:CC+"skills",k:"docs",n:"Frontmatter fields and how invocation works."}],
-       qz:[
-        {q:"What is a skill in Claude Code?",o:["A compiled plugin binary","A folder with a SKILL.md file of reusable instructions that you or Claude can invoke","A shell script that runs on every tool call","An MCP server"],a:1,e:"A skill is a folder containing SKILL.md (plus optional supporting files). It can be invoked by name or applied automatically when Claude matches the task."},
-        {q:"You have a 40-line deployment checklist that matters only when deploying. Where should it live?",o:["In CLAUDE.md so it is always loaded","In a skill","In settings.json","In a PostToolUse hook"],a:1,e:"Skills load when relevant, which keeps CLAUDE.md lean. CLAUDE.md is for guidance that applies to almost every task."},
-        {q:"A skill never triggers automatically. What should you check first?",o:["The skill’s description, since it tells Claude when the skill applies","The API rate limit","The model temperature","The size of your context window"],a:0,e:"Claude matches tasks to skills using the description, so a vague or mismatched description is the most common cause."}
-       ]},
-      {id:"p1c",t:"Tighten CLAUDE.md and permissions",h:2,dom:["d3"],
-       d:"On a real repo from your ticket work, write a proper CLAUDE.md and set up permissions. Note what changes in Claude’s behavior compared with prompting alone.",
-       tips:["Practice explaining why an instruction belongs in a memory file, a permission rule or a hook."],
-       res:[{l:"Manage Claude’s memory (CLAUDE.md, rules)",u:CC+"memory",k:"docs",n:"How files load and how to write instructions that stick."},{l:"Permissions",u:CC+"permissions",k:"docs",n:"Allow, ask and deny rules."},{l:"Settings and scopes",u:CC+"settings",k:"docs",n:"Which file wins, and which are shared or personal."}],
-       qz:[
-        {q:"Where should instructions the whole team shares live so they can be committed to git?",o:["~/.claude/CLAUDE.md","The CLAUDE.md in the project","settings.local.json","The shell history file"],a:1,e:"A project-level CLAUDE.md is committed and shared. The one in your home directory is personal and applies to all your projects."},
-        {q:"Which statement about CLAUDE.md and permissions is accurate?",o:["CLAUDE.md blocks actions, permissions only suggest","Both are enforced the same way","CLAUDE.md is guidance Claude reads, while permissions and hooks enforce boundaries","Permissions are only read in plan mode"],a:2,e:"CLAUDE.md tells Claude how the project works. Permissions and hooks enforce limits regardless of what Claude decides."},
-        {q:"Where do personal settings you do not want committed go for one project?",o:[".mcp.json",".claude/settings.json","CLAUDE.md","settings.local.json"],a:3,e:"settings.local.json holds your personal overrides for the project and is intended to stay out of git."}
-       ]},
-      {id:"p1d",t:"Add hooks that enforce rules",h:2,dom:["d3","d1"],
-       d:"Use a hook for something that must always happen, such as running tests before a commit or blocking edits to protected files. The exam favors programmatic enforcement over prompt-based instructions when the stakes are high.",
-       tips:["This idea shows up across several domains, not just Claude Code."],
-       res:[{l:"Hooks reference",u:CC+"hooks",k:"docs",n:"Events, matchers and how to block or approve a tool call."},{l:"Claude Code in Action (hooks lessons)",u:SK+"claude-code-in-action",k:"course",n:"Includes enforcing non-negotiable rules and gating on test results."}],
-       qz:[
-        {q:"You want a formatter to run after every file Claude edits. What is the most reliable mechanism?",o:["A line in CLAUDE.md asking Claude to format","A PostToolUse hook that matches edits","Plan mode","A subagent"],a:1,e:"A PostToolUse hook runs your command every time, instead of depending on the model remembering an instruction."},
-        {q:"A rule must never be broken and a violation is costly. Which approach does the exam favor?",o:["Stronger wording in the prompt","More examples in the prompt","A longer CLAUDE.md","Programmatic enforcement such as a hook or permission rule"],a:3,e:"Prompts are probabilistic. When the stakes are high, deterministic enforcement is the safer design."},
-        {q:"You want a turn to be blocked from finishing until the tests pass. What fits best?",o:["Ask for this in CLAUDE.md","A hook that runs the tests and gates the turn on the result","Switch to plan mode","Increase the context window"],a:1,e:"Gating on real test results with a hook is the approach taught for verifying unsupervised work."}
-       ]},
-      {id:"p1e",t:"Build a skill and a subagent for your Jira flow",h:2,dom:["d3","d1"],
-       d:"Turn part of your ticket workflow (for example planning or test writing) into a skill, and delegate one step to a subagent. Notice what context the subagent needs and what it should hand back.",tips:[],
-       res:[{l:"Subagents reference",u:CC+"sub-agents",k:"docs",n:"Frontmatter, tools and when each runs in its own context."},{l:"Introduction to subagents",u:SK+"introduction-to-subagents",k:"course",n:"Short course on designing subagents that report back clearly."},{l:"Skills reference",u:CC+"skills",k:"docs"}],
-       qz:[
-        {q:"What is the main benefit of delegating a task to a subagent?",o:["It runs on a different model by default","It gets its own context window and returns a summary, keeping the main conversation clean","It skips permission checks","It is always faster"],a:1,e:"A subagent works in a separate context and hands back a condensed result, so the main session is not filled with intermediate detail."},
-        {q:"Which design makes a subagent more reliable?",o:["Give it every tool and a loose goal","Define a structured output format, tell it to report obstacles, and limit its tools","Tell it to never ask questions and always finish","Share the full parent transcript with it"],a:1,e:"A clear output format, explicit blocker reporting and a narrow tool set make delegated work predictable."},
-        {q:"Which task is the weakest fit for a subagent?",o:["Exploring a large codebase and summarizing findings","Running a noisy test suite and reporting failures","A two-line typo fix that needs the full conversation context","Reviewing code with fresh eyes"],a:2,e:"Delegation adds overhead. Tiny changes that depend on the existing conversation are better done in the main session."}
-       ]},
-      {id:"p1f",t:"Run Claude Code headless in CI",h:1,dom:["d3"],
-       d:"Try the non-interactive mode in a pipeline such as GitHub Actions. One person who passed specifically studied this, and it fits your deployment work.",tips:[],
-       res:[{l:"Run Claude Code programmatically (headless)",u:CC+"headless",k:"docs",n:"The -p flag, output formats and bare mode."},{l:"Claude Code GitHub Actions",u:CC+"github-actions",k:"docs",n:"Setup, @claude mentions, workflow examples and cost notes."}],
-       qz:[
-        {q:"Which flag runs Claude Code non-interactively from a script?",o:["--watch","-p","--plan","--daemon"],a:1,e:"The -p flag runs a single prompt and exits, and it can be combined with an output format such as JSON."},
-        {q:"In the GitHub Action, how does a teammate ask Claude to work on a pull request?",o:["Mention @claude in an issue or PR comment","Rename the branch to claude","Add a CLAUDE label to the repository","Email the workflow file"],a:0,e:"After setup, tagging @claude in an issue or PR comment triggers the workflow."},
-        {q:"Which practice does the documentation recommend for Claude in CI?",o:["Remove all timeouts so long jobs can finish","Keep CLAUDE.md concise, set timeouts and limit concurrent runs","Disable permissions to avoid prompts","Commit the API key to the workflow file"],a:1,e:"Concise project context, sensible timeouts and concurrency limits control cost and failures. Keys belong in repository secrets."}
-       ]}
-     ]},
-    {id:"p2",title:"API, prompting and structured output",sub:"Build directly on the Claude API",weeks:"Weeks 5 to 8",
-     desc:"Until now your agents were built by your organization. In this phase you call the API yourself and learn how prompts, examples and output formats behave, which is what the prompt engineering domain tests.",
-     items:[
-      {id:"p2a",t:"Course: Building with the Claude API",h:8,dom:["d4","d1"],
-       d:"A long free Anthropic Academy course (people describe it as 8 hours or more) covering the Messages API, system prompts, streaming, tool use, structured output and evaluation. People who passed say the RAG section can be skipped.",tips:["Do the code exercises. Watching alone will not build the judgment the exam tests.","This course is one of the four prerequisites for exam access. Make sure it shows as complete in your Skilljar account."],
-       res:[{l:"Building with the Claude API",u:SK+"claude-with-the-anthropic-api",k:"course",n:"Start here."},{l:"Tool use overview",u:PL+"agents-and-tools/tool-use/overview",k:"docs",n:"The request and response round trip for tools."}],
-       qz:[
-        {q:"The API returns stop_reason “tool_use”. What should your application do?",o:["Stop, because the answer is complete","Run the requested tool and send the result back in a tool_result block","Retry the same request","Switch to a larger model"],a:1,e:"The response contains tool_use blocks. Your code executes them and returns tool_result blocks so Claude can continue."},
-        {q:"What does tool_choice with type “auto” mean?",o:["Claude must call a tool every turn","Claude never calls tools","Claude decides on each turn whether to call a tool or answer directly","Your app picks the tool"],a:2,e:"Auto is the default. Claude decides based on the request and the tool descriptions."},
-        {q:"Where does the system prompt go in a Messages API request?",o:["As the first user message","In a request header","Inside the tools array","In the top-level system parameter"],a:3,e:"The system prompt is a separate top-level parameter, not part of the messages list."}
-       ]},
-      {id:"p2b",t:"Practice structured output",h:2,dom:["d4"],
-       d:"Get JSON back that matches a schema, validate it, and retry with feedback when it fails. Try it on something from your own work, such as turning a ticket into a structured test plan.",tips:[],
-       res:[{l:"Structured outputs",u:PL+"build-with-claude/structured-outputs",k:"docs",n:"JSON outputs with output_config.format and the schema limits."},{l:"Strict tool use",u:PL+"agents-and-tools/tool-use/strict-tool-use",k:"docs",n:"Schema-validated tool names and inputs."},{l:"Define tools",u:PL+"agents-and-tools/tool-use/define-tools",k:"docs",n:"How a tool’s input_schema shapes what Claude returns."}],
-       qz:[
-        {q:"Which feature constrains Claude’s output to your schema using constrained decoding?",o:["Setting temperature to 0","Adding “respond in JSON” to the prompt","Structured outputs with output_config.format","Prefilling the first character"],a:2,e:"Structured outputs guarantee schema-compliant JSON, unlike a plain instruction in the prompt."},
-        {q:"An extraction returns a field that fails validation. What is the best design?",o:["Accept it and let downstream code fail","Retry with the original input, the bad output and the specific errors, cap the retries, then fail gracefully","Retry forever","Switch to a smaller model"],a:1,e:"A validation-retry loop with targeted feedback and a hard cap fixes most errors without risking infinite loops."},
-        {q:"You define a tool only so that Claude returns data in a particular shape. Why does that work?",o:["Claude fills the tool’s input as JSON matching its input_schema, and you read it without running anything","Tools always return cached data","Claude executes the tool itself","Tool definitions bypass the context window"],a:0,e:"The tool_use input follows the schema, so it can serve as structured output. Check current docs for how tool_choice behaves on your model."}
-       ]},
-      {id:"p2c",t:"Compare few-shot examples with system prompts",h:2,dom:["d4"],
-       d:"Solve one task both ways and note where each approach breaks down. One person who passed had scored low on this trade-off at scale on their first practice run.",
-       tips:["Be able to say why one approach is a better fix, not just that it works."],
-       res:[{l:"Use examples (multishot prompting)",u:PL+"build-with-claude/prompt-engineering/multishot-prompting",k:"docs",n:"How many examples, how to format them."},{l:"System prompts and roles",u:PL+"build-with-claude/prompt-engineering/system-prompts",k:"docs"},{l:"Be clear and direct",u:PL+"build-with-claude/prompt-engineering/be-clear-and-direct",k:"docs"}],
-       qz:[
-        {q:"How many examples does the documentation suggest for best results?",o:["Exactly one","3 to 5 diverse, relevant examples","At least 50","None, since examples hurt accuracy"],a:1,e:"Three to five relevant, diverse examples, wrapped in example tags, work well for most tasks."},
-        {q:"A classifier gives inconsistent output formats on edge cases. What is the strongest first fix?",o:["Ask it more politely to be consistent","Add diverse examples that include the edge cases and the exact format","Lower the max_tokens value","Remove the system prompt"],a:1,e:"Examples show the exact format and how to handle unusual inputs, which instructions alone convey poorly."},
-        {q:"What is a good use of the system prompt?",o:["Storing API keys","Setting a role and persistent behavior","Replacing tool definitions","Controlling billing"],a:1,e:"A role and standing instructions belong in the system prompt. Even one sentence setting a role changes behavior."}
-       ]},
-      {id:"p2d",t:"Write a small eval set",h:2,dom:["d4","d5"],
-       d:"Collect 10 to 15 test cases for one prompt and check changes against them. The exam asks you to reason about what to measure and how to find the root cause of a failure.",tips:[],
-       res:[{l:"Define success criteria and build evaluations",u:PL+"build-with-claude/develop-tests",k:"docs",n:"Eval design principles and grading methods."},{l:"Define success",u:PL+"build-with-claude/define-success",k:"docs"}],
-       qz:[
-        {q:"Which description fits good success criteria?",o:["Vague, such as “works well”","Specific, measurable and relevant to your use case","Only subjective opinions","Only latency numbers"],a:1,e:"Criteria should be specific and measurable, and tied to what your application actually needs."},
-        {q:"Which test set is the best starting point?",o:["Five easy hand-picked cases","Only perfect inputs","Cases that mirror real traffic and deliberately include edge cases","Only adversarial attacks"],a:2,e:"Evals should reflect the real task distribution, including edge cases such as missing or overly long input."},
-        {q:"Which order of preference for grading methods does the documentation suggest?",o:["Human first, code last","Code-based first when possible, then LLM-based, then human","LLM-based only","Randomly mixed"],a:1,e:"Prefer the fastest, most reliable and most scalable method. Code-based grading is best where it fits, then LLM grading, with human review as a last resort."}
-       ]}
-     ]},
-    {id:"p3",title:"Agents, MCP and reliability",sub:"The heaviest part of the exam",weeks:"Weeks 8 to 11",
-     desc:"Agentic architecture alone is 27% of the exam, and MCP plus reliability add another 33%. This is your biggest gap and deserves the most hands-on time. Build something small and break it on purpose.",
-     items:[
-      {id:"p3a",t:"Course: Introduction to Subagents",h:1,dom:["d1"],
-       d:"Short free Anthropic Academy course on how subagents work, how to create them, and when delegation is worth it. Read the multi-agent research post alongside it, because the exam has a multi-agent research scenario.",tips:[],
-       res:[{l:"Introduction to subagents",u:SK+"introduction-to-subagents",k:"course",n:"Start here."},{l:"How we built our multi-agent research system",u:ENG+"multi-agent-research-system",k:"eng",n:"Closest real-world match to the multi-agent exam scenario."}],
-       qz:[
-        {q:"A lead agent tells subagents only “research the semiconductor shortage”. What problem did Anthropic find with vague instructions like this?",o:["Subagents refuse to start","Subagents misread the task or duplicate each other’s searches","The lead runs out of tokens immediately","Subagents ignore tools"],a:1,e:"Each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries."},
-        {q:"What should a subagent return to the lead agent?",o:["Its full transcript","A condensed, distilled summary","Nothing","Only its tool list"],a:1,e:"Returning a distilled summary keeps the lead’s context clean and focused on coordination."},
-        {q:"For which task is a multi-agent system most worth its extra token cost?",o:["A tiny sequential edit with tight dependencies","Breadth-first work with many independent directions and information beyond one context window","A task where every agent needs the same shared context","A single factual lookup"],a:1,e:"Multi-agent systems use far more tokens than single chats, so they pay off on parallelizable, high-value work, and fit poorly when agents share context or depend on each other heavily."}
-       ]},
-      {id:"p3b",t:"Course: Introduction to Model Context Protocol",h:2,dom:["d2"],
-       d:"Free Anthropic Academy course on building MCP servers and clients in Python with the three core primitives: tools, resources and prompts. You already use MCP tools, so focus on how servers expose them.",tips:["This course is one of the four prerequisites for exam access. Make sure it shows as complete in your Skilljar account."],
-       res:[{l:"Introduction to Model Context Protocol",u:SK+"introduction-to-model-context-protocol",k:"course",n:"Start here."},{l:"MCP architecture overview",u:MCP+"architecture",k:"docs",n:"Hosts, clients, servers, transports."},{l:"Understanding MCP servers",u:MCP+"server-concepts",k:"docs",n:"Tools, resources and prompts, and who controls each."}],
-       qz:[
-        {q:"Which three core primitives can an MCP server expose?",o:["Agents, memories and hooks","Tools, resources and prompts","Models, tokens and sessions","Skills, plugins and commands"],a:1,e:"Tools are actions, resources are context data, and prompts are reusable templates."},
-        {q:"Which MCP primitive is user-controlled and needs explicit invocation, such as a slash command?",o:["Tools","Resources","Prompts","Notifications"],a:2,e:"Prompts are user-controlled templates. Tools are model-controlled and resources are application-driven."},
-        {q:"How do local and remote MCP servers typically connect?",o:["Local servers use stdio and typically serve one client, remote servers use streamable HTTP and can serve many","Both always use stdio","Local servers use HTTP and remote use stdio","Only remote servers exist"],a:0,e:"Local servers commonly use the STDIO transport for a single client, while remote servers use Streamable HTTP for many clients."}
-       ]},
-      {id:"p3c",t:"Course: MCP, advanced topics",h:2,dom:["d2"],
-       d:"Free Anthropic Academy follow-up covering sampling, notifications, file system access and transports for production MCP servers.",tips:[],
-       res:[{l:"Model Context Protocol: advanced topics",u:SK+"model-context-protocol-advanced-topics",k:"course",n:"Start here."},{l:"MCP in Claude Code",u:CC+"mcp",k:"docs",n:"Scopes, project-shared servers and how tools load."}],
-       qz:[
-        {q:"A server author wants a language model’s help without bundling an LLM SDK in the server. Which MCP capability fits?",o:["Sampling","Resource subscriptions","Logging","Roots"],a:0,e:"Sampling lets the server ask the client to run a model completion, so the server stays model-independent."},
-        {q:"A server’s available tools change at runtime. How can it tell connected clients?",o:["Restart the host application","Send a tool-list change notification","Edit the client’s config file","Nothing, clients always poll"],a:1,e:"Servers can send notifications so clients refresh what is available."},
-        {q:"A server needs the user to confirm a destructive action. Which client capability supports that?",o:["Sampling","Logging","Resources","Elicitation"],a:3,e:"Elicitation lets a server request additional information or confirmation from the user."}
-       ]},
-      {id:"p3d",t:"Build a tool-using agent loop",h:3,dom:["d1"],
-       d:"Use the API or the Agent SDK to build a small agent that calls tools in a loop. Handle tool results and loop termination yourself at least once, so the loop stops being a black box.",
-       tips:["A good project: an agent that reads a Jira ticket and proposes a test plan."],
-       res:[{l:"Building effective agents",u:"https://www.anthropic.com/research/building-effective-agents",k:"eng",n:"Workflows versus agents. Read this before you build."},{l:"Handle tool calls",u:PL+"agents-and-tools/tool-use/handle-tool-calls",k:"docs",n:"Parsing tool_use and formatting results and errors."},{l:"Stop reasons",u:PL+"build-with-claude/handling-stop-reasons",k:"docs"},{l:"Agent SDK overview",u:CC+"agent-sdk",k:"docs",n:"When to use the SDK instead of the raw API."},{l:"How the agent loop works",u:PL+"agent-sdk/agent-loop",k:"docs"}],
-       qz:[
-        {q:"In a hand-written agent loop, when should you stop calling the API?",o:["After exactly three calls","When the response no longer asks for a tool call, or when your iteration or time budget is reached","When the model says “thinking”","Never"],a:1,e:"Loop until Claude stops requesting tools, but always add hard limits so a loop cannot run forever."},
-        {q:"Why do production agents need bounded loops?",o:["To reduce prompt length","Because the API requires a maximum","To cap runaway cost and time with iteration, time and token limits plus clear termination","To improve JSON validity"],a:2,e:"Hard limits and explicit termination conditions keep an agent from running away."},
-        {q:"You want built-in tools, hooks and sessions without writing the tool loop yourself. What fits?",o:["The Messages API alone","A prompt template","The Agent SDK","A static workflow"],a:2,e:"The Agent SDK runs the agent loop for you, while the Messages API leaves the loop to your code."}
-       ]},
-      {id:"p3e",t:"Connect an MCP server and write tool descriptions",h:2,dom:["d2"],
-       d:"Attach an MCP server to your agent, then write or improve tool descriptions. Notice how description quality changes which tool the model picks. People who have used the API but never worked with MCP servers tend to lose points here.",tips:[],
-       res:[{l:"Writing effective tools for agents",u:ENG+"writing-tools-for-agents",k:"eng",n:"Best single read for the tool design domain."},{l:"Define tools",u:PL+"agents-and-tools/tool-use/define-tools",k:"docs",n:"Description length, consolidation and namespacing."},{l:"Understanding MCP servers",u:MCP+"server-concepts",k:"docs"},{l:"MCP in Claude Code",u:CC+"mcp",k:"docs"}],
-       qz:[
-        {q:"Which tool description helps Claude choose correctly?",o:["“Gets data”","A few sentences covering what it does, when to use it, what it returns and its limits","The function’s source code","Only the parameter names"],a:1,e:"Detailed descriptions are the biggest factor in tool selection. The docs suggest at least three to four sentences."},
-        {q:"An agent often picks the wrong tool among many overlapping ones. What is the best first fix?",o:["Add more similar tools","Consolidate overlapping tools, namespace them and sharpen the descriptions","Raise the temperature","Remove the system prompt"],a:1,e:"Fewer, clearer tools with distinct purposes reduce ambiguity. If a human cannot say which tool applies, the agent cannot either."},
-        {q:"A tool returns an entire database row with opaque internal IDs, and the agent gets confused. What helps?",o:["Return only the fields needed, using stable, meaningful identifiers","Return more fields","Hide errors","Use shorter tool names only"],a:0,e:"Token-efficient, high-signal responses with semantic identifiers help the agent reason about its next step."}
-       ]},
-      {id:"p3f",t:"Break it on purpose",h:2,dom:["d5","d2"],
-       d:"Make a tool fail, let the context grow too long, and force a wrong output format. For each failure, write down the architectural fix, not just a prompt tweak.",
-       tips:["This is the best preparation for the scenario questions."],
-       res:[{l:"Effective context engineering for AI agents",u:"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",k:"eng",n:"Compaction, note-taking and subagents for long tasks."},{l:"Claude API errors",u:PL+"api/errors",k:"docs",n:"Status codes and which ones to retry."},{l:"Structured outputs",u:PL+"build-with-claude/structured-outputs",k:"docs",n:"Enforce a schema instead of hoping for the right format."}],
-       qz:[
-        {q:"A tool times out in a customer support agent. What is the best behavior?",o:["Invent a plausible answer","Return a structured error, retry within a limit, then degrade gracefully or escalate","Retry forever","Ignore the tool next time"],a:1,e:"Failures should be surfaced clearly, retried within limits, and then handled by a fallback or escalation, never hidden."},
-        {q:"A long task has clear milestones and the context is filling up. Which technique fits well?",o:["Compaction or notes at the milestones","Doubling max_tokens","Deleting the tools","Switching to few-shot"],a:0,e:"Summarizing or noting progress at milestones keeps what matters while freeing space."},
-        {q:"Output sometimes arrives in the wrong format. What is the more robust fix?",o:["Add “please be careful” to the prompt","Use structured outputs or schema validation with a bounded retry","Lower the temperature to zero only","Ignore bad outputs"],a:1,e:"Enforce the format with constrained output or validation, rather than relying on wording."}
-       ]},
-      {id:"p3g",t:"Study orchestration patterns",h:1.5,dom:["d1","d5"],
-       d:"Coordinator and subagent designs, task decomposition, hand-offs and escalation. A principle the exam rewards: use deterministic controls for high-stakes steps, choose proportionate fixes, and trace problems to their root cause.",tips:[],
-       res:[{l:"Building effective agents",u:"https://www.anthropic.com/research/building-effective-agents",k:"eng",n:"Prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer."},{l:"How we built our multi-agent research system",u:ENG+"multi-agent-research-system",k:"eng"},{l:"Agent SDK subagents",u:CC+"agent-sdk/subagents",k:"docs"},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Scenario-to-domain mapping."}],
-       qz:[
-        {q:"A task splits cleanly into fixed steps. What does Anthropic’s guidance suggest?",o:["Build a fully autonomous agent","Use a simple workflow such as prompt chaining, and add complexity only if needed","Use five subagents","Fine-tune a model"],a:1,e:"Start with the simplest solution. Predefined code paths give predictability for well-defined tasks."},
-        {q:"A coding change may touch an unknown number of files. Which pattern fits?",o:["Parallelization with fixed sections","Routing","Orchestrator-workers, where a central model decides the subtasks","A single prompt"],a:2,e:"When subtasks cannot be predicted in advance, an orchestrator that decides them dynamically is the better fit."},
-        {q:"Policy says refunds over a threshold need human approval. What is the most reliable enforcement?",o:["A sentence in the system prompt","A programmatic check that blocks the action and escalates","Few-shot examples","A longer context window"],a:1,e:"High-stakes rules should be enforced in code. Prompt instructions can be missed."}
-       ]},
-      {id:"p3h",t:"Add retries and prompt caching to an API wrapper",h:1.5,dom:["d5"],
-       d:"Wrap your API calls with exponential backoff and jitter, honor the retry-after header on rate limits, log request IDs, and add prompt caching for the stable prefix (tools, system prompt, examples). Add a simple circuit breaker around a flaky tool.",
-       tips:["This is a small build that touches the reliability domain directly."],
-       res:[{l:"Claude API errors",u:PL+"api/errors",k:"docs",n:"What 429 and 529 mean and how the SDK retries."},{l:"Prompt caching",u:PL+"build-with-claude/prompt-caching",k:"docs",n:"Cache breakpoints, TTLs and how to structure prompts."},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"See the context and reliability section."}],
-       qz:[
-        {q:"The API returns 429 with a retry-after header. What is the best response?",o:["Retry immediately in a tight loop","Wait as indicated, then retry with exponential backoff and jitter","Fail permanently","Send the request twice"],a:1,e:"Respect retry-after and back off. The official SDKs already retry transient failures this way by default."},
-        {q:"How should you structure a prompt to get the most from prompt caching?",o:["Put variable content first and static content last","Put static content such as tools, system prompt and examples first, then the variable part","Randomize the order","Caching does not depend on order"],a:1,e:"Caching matches prompt prefixes, so stable content must come first and the changing part last."},
-        {q:"What does a circuit breaker do in a multi-step agent?",o:["Encrypts tool calls","Stops calls to a repeatedly failing dependency for a while to prevent cascading failures","Compresses the context","Chooses the model"],a:1,e:"After repeated failures it temporarily stops sending requests, which protects the rest of the workflow."}
-       ]}
-     ]},
-    {id:"p4",title:"Exam readiness",sub:"Practice under exam conditions",weeks:"Weeks 11 to 14",
-     desc:"The exam is scenario-based: 60 questions in 120 minutes, with 720 out of 1000 to pass. This phase turns what you learned into exam judgment, and checks that you are ready before you book.",
-     items:[
-      {id:"p4g",t:"Submit the access attestation",h:0.5,dom:[],
-       d:"Once the four prerequisite courses show as complete in your account (Claude Code in Action, Introduction to Agent Skills, Building with the Claude API, Introduction to Model Context Protocol), submit the access request form with your partner-company email. Anthropic then sends a confirmation email. Do this as soon as the courses are done rather than waiting, so booking is not held up. If your company coordinates certifications, send your completion records to the right internal contact first.",
-       tips:["Use your partner-company email. A personal email will not give you access.","You can submit this as soon as all four courses are complete, even before the rest of this phase."],
-       res:[Object.assign({n:"Submit the access request here."},ACCESS),Object.assign({n:"Exam guide, booking and payment live here."},CERT),Object.assign({n:"Step-by-step walkthrough with screenshots."},BOOKING),Object.assign({n:"Rules and eligibility."},FAQ)],
-       qz:[
-        {q:"Which of these is NOT one of the four prerequisite courses?",o:["Introduction to Agent Skills","Building with the Claude API","Claude 101","Introduction to Model Context Protocol"],a:2,e:"The prerequisites are Claude Code in Action, Introduction to Agent Skills, Building with the Claude API and Introduction to Model Context Protocol."},
-        {q:"Which email should you use for the attestation and sign-in?",o:["Your partner-company email","Any personal email","Only an Anthropic employee address","A school email"],a:0,e:"Eligibility is tied to your partner-company email, and a personal address will cause an access error."},
-        {q:"After you submit the attestation, what comes next?",o:["Anthropic Education emails a confirmation, then you book and pay on the certification page","You sit the exam immediately","You wait six months for approval","You mail a signed form"],a:0,e:"The confirmation email unlocks booking and payment on the certification page."}
-       ]},
-      {id:"p4a",t:"Partner Academy CCAR-F prep course",h:3,dom:["d1","d2","d3","d4","d5"],
-       d:"Anthropic publishes certification prep courses for partners. Open the exam prep courses page in the Partner Academy and look for the Architect – Foundations prep courses. One person who passed says the Architect prep is longer than the others, with videos that are comfortable to watch at 1.5x speed. Skim the parts covered by the free courses you already finished.",
-       tips:["Your partner account may show the same courses grouped into a Claude Architect learning path."],
-       res:[Object.assign({n:"Start here. Lists the Architect – Foundations prep courses. Sign in with your partner account."},PREP),Object.assign({n:"Certification rules and eligibility."},FAQ),{l:"Partner Academy: all courses",u:"https://anthropic-partners.skilljar.com/page/all-courses",k:"portal"}],
-       qz:[
-        {q:"An agent hallucinates confidently in production. Which fix is architectural?",o:["Add “do not hallucinate” to the prompt","Ground answers with retrieval or tools and add a verification step","Raise the temperature","Shorten the system prompt"],a:1,e:"The exam favors root-cause fixes such as grounding and verification over wording tweaks."},
-        {q:"An agent keeps choosing the wrong tool because two descriptions overlap. What is the proportionate first fix?",o:["Fine-tune a model","Rewrite and differentiate the tool descriptions","Add a second agent to arbitrate","Remove all tools"],a:1,e:"Start with the cheapest fix that addresses the root cause. Clearer descriptions often resolve selection errors."},
-        {q:"Which principle shows up most across the exam’s scenarios?",o:["Prefer deterministic enforcement over prompt-only rules when stakes are high","Always use the largest model","Avoid tools","Use one huge prompt"],a:0,e:"This is repeatedly cited as the most tested idea: programmatic enforcement over prompt-based enforcement."}
-       ]},
-      {id:"p4b",t:"Work through the guide’s exercises and six scenarios",h:2,dom:["d1","d2","d3","d4","d5"],
-       d:"Do the preparation exercises in the official guide and think through each of the six scenarios. For each one, ask which domains it pulls from.",tips:[],
-       res:[Object.assign({n:"The guide includes sample questions with rationales and hands-on preparation exercises."},CERT),{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Which scenario tests which domain."},{l:"How to pass the Architect exam",u:"https://claudecertificationguide.com/blog/how-to-pass-claude-certified-architect-exam",k:"comm"},{l:"Exam details and scenarios",u:"https://amitgambhir.github.io/claude-certified-architect-guide/exam-info",k:"comm"}],
-       qz:[
-        {q:"Which scenario most directly tests structured extraction and validation-retry?",o:["Customer Support Resolution Agent","Structured Data Extraction","Multi-Agent Research System","Claude Code for CI/CD"],a:1,e:"Structured Data Extraction is the direct test of schemas, tool use and validation-retry loops."},
-        {q:"Which scenario most directly tests coordinator and subagent design for parallel research?",o:["Developer Productivity with Claude","Structured Data Extraction","Multi-Agent Research System","Code Generation with Claude Code"],a:2,e:"The multi-agent research scenario centers on decomposing work across subagents and aggregating results."},
-        {q:"How many of the six scenarios appear in one sitting?",o:["All six","Four, drawn at random","Two, chosen by you","One"],a:1,e:"Four of the six are drawn at random."}
-       ]},
-      {id:"p4c",t:"Timed practice exam 1 (baseline)",h:1.5,dom:[],
-       d:"Take a full practice exam under timed conditions and treat the score as a baseline, not a verdict. One person who passed scored 677 on their first cold attempt and reached 910 after a focused study sprint.",
-       tips:["For every question, work out why each wrong option is worse.","One person who passed reported a free practice exam coming with the exam purchase, so check your portal as well."],
-       res:[{l:"Free 20-question CCAR-F sampler",u:"https://portal.tutorialsdojo.com/product/free-claude-certified-architect-foundations-cca-f-practice-exams-sampler/",k:"prac",n:"Free and scenario-style. Independent, not official."},{l:"CCAR-F study guide and practice exams",u:"https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",k:"prac",n:"Independent practice material. Not official."},{l:"Exam loop practice tests",u:"https://www.udemy.com/course/cca-f-claude-certified-architect-foundations-exam-loop/",k:"prac",n:"Independent, scenario-style practice."},{l:"Community study guide and mock exams",u:"https://claudecertificationguide.com/",k:"prac",n:"Free timed mocks. Not official."}],
-       qz:[
-        {q:"The real exam has 60 questions in 120 minutes. Roughly how long per question?",o:["30 seconds","About 2 minutes","5 minutes","10 minutes"],a:1,e:"That averages two minutes each, which leaves a little time to flag and revisit hard items."},
-        {q:"What should you do with your first practice score?",o:["Treat it as a final prediction","Use it as a baseline and map each miss to a domain","Ignore it","Memorize the answers"],a:1,e:"A baseline shows where to study. Understanding why wrong options are worse transfers to new questions."},
-        {q:"What is a sensible pacing strategy reported by people who passed?",o:["Answer easy questions first and flag complex ones for review","Spend ten minutes on each hard question","Skip every scenario question","Change answers repeatedly"],a:0,e:"Securing the easier points first, then returning to flagged items, uses time well."}
-       ]},
-      {id:"p4d",t:"Fix gaps by domain",h:1,dom:[],
-       d:"Group your wrong answers by domain and go back to the matching phase for the weakest one. Spend the time where the weights are highest.",tips:[],
-       res:[{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Concepts and study tips per domain."},{l:"Community study hub",u:"https://github.com/sarveshtalele/claude-architect-exam-guide",k:"comm",n:"Collected links and notes."},{l:"CCA study system and cheat sheets",u:"https://github.com/flexappdev/cca",k:"comm",n:"Cheat sheets and notes."}],
-       qz:[
-        {q:"A missed question was about validation-retry for extraction. Which domain is that?",o:["Agentic architecture","Prompt engineering and structured output","Claude Code configuration","Context management and reliability"],a:1,e:"Schema validation and retry patterns belong to prompt engineering and structured output."},
-        {q:"A missed question was about circuit breakers and backoff. Which domain is that?",o:["Tool design and MCP","Prompting and structured output","Context management and reliability","Claude Code configuration"],a:2,e:"Retries, rate limits, circuit breakers and graceful degradation sit in the reliability domain."},
-        {q:"A missed question was about hooks and CLAUDE.md. Which domain is that?",o:["Claude Code configuration and workflows","Agentic architecture","Tool design and MCP","Prompting"],a:0,e:"Hooks, memory files, permission modes and plan mode are Claude Code configuration topics."}
-       ]},
-      {id:"p4e",t:"Timed practice exam 2",h:1.5,dom:[],
-       d:"Repeat under the same conditions. One prep provider suggests consistently scoring in the mid-80s percent on its practice exams before you attempt the real one. That is a rule of thumb, not an official figure.",tips:["There is no penalty for guessing, and unanswered questions count as incorrect, so answer every question."],
-       res:[{l:"CCAR-F study guide and practice exams",u:"https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",k:"prac",n:"Not official."},{l:"Community study guide and mock exams",u:"https://claudecertificationguide.com/",k:"prac",n:"Not official."}],
-       qz:[
-        {q:"Does a scaled score of 720 mean you answered 72% of the questions correctly?",o:["Yes, exactly","Not necessarily, because the raw-to-scaled conversion is not published","Only on scenario questions","Only in the second attempt"],a:1,e:"720 is a scaled score. Anthropic does not publish the conversion, so do not translate it into a raw percentage."},
-        {q:"What does the score report give you after the exam?",o:["Only pass or fail","A pass or fail result, a scaled score and percent-correct by domain","Your exact answers","Nothing until a retake"],a:1,e:"You get a pass or fail verdict, a scaled score and percent-correct by domain, which helps plan a retake if needed."},
-        {q:"There is no penalty for guessing. What should you do with a question you cannot resolve?",o:["Leave it blank","Pick your best answer and flag it to revisit if time allows","Pick at random without reading it","Skip all the remaining questions"],a:1,e:"Unanswered questions count as incorrect, so always record an answer, then use spare time to revisit flagged ones."}
-       ]},
-      {id:"p4f",t:"Book and sit the exam",h:0,dom:[],
-       d:"After Anthropic confirms your access by email, return to the certification page to book and pay. Follow the proctoring and scheduling instructions in your confirmation emails, because guides disagree on which proctoring service is used. On the day, flag hard questions, answer the easier ones first, and use any time left for a second pass.",tips:["The credential lasts 12 months, and renewing on time is free.","One booking guide says results arrive within seven business days.","Fee: $125 list, or 50% off for Select, Preferred and Global Premier partners, according to Anthropic’s FAQ. Confirm at checkout."],
-       res:[Object.assign({n:"Book and pay here after your access is confirmed."},CERT),Object.assign({n:"Step-by-step walkthrough of payment and proctoring setup."},BOOKING),Object.assign({n:"Anthropic’s exam program page."},PEARSON),FAQ],
-       qz:[
-        {q:"How long does the credential remain valid?",o:["12 months","3 years","Forever","30 days"],a:0,e:"The credential lasts 12 months, and renewing on time is reported to be free."},
-        {q:"When should you expect your result?",o:["Instantly on screen","Within a few business days, up to about seven","Only after 6 months","Only if you fail"],a:1,e:"Results are not instant. One booking guide says within seven business days, and one person who passed waited from Saturday to Tuesday."},
-        {q:"What is the exam format?",o:["10 questions in 30 minutes","60 scenario-based questions in 120 minutes","200 questions in 4 hours","A take-home project"],a:1,e:"CCAR-F has 60 scenario-based questions in 120 minutes."}
-       ]}
-     ]}
-  ];
+ {
+  "id": "p0",
+  "title": "Kickoff",
+  "sub": "Rules, the official guide and a gap list",
+  "desc": "Confirm how registration works, read the official guide closely and find your gaps before you study anything. The guide lists 30 task statements and exactly what is in and out of scope, so study from that list rather than from a sense of what seems important.",
+  "items": [
+   {
+    "id": "p0a",
+    "t": "Confirm access, cost and rules",
+    "h": 0.5,
+    "dom": [],
+    "d": "Your organization must be in the Claude Partner Network. Open your certification page in the Partner Academy and check what it asks of you. An earlier version of this roadmap said four prerequisite courses and an attestation were required before booking. The official guide (v1.1, November 2026) describes a simpler flow: review the exam details, register, then continue to Pearson to schedule and pay, and several independent guides say there are no mandatory courses. Your portal is the authority, so check whether it shows any gate before you plan around one.",
+    "tips": [
+     "Fee: $125 per attempt in the guide, before any partner-tier discount. A retake costs the full fee.",
+     "Retakes: 14 days after the first failed attempt, 30 after the second and 90 after the third, with at most four attempts in a rolling 12 months. Some older posts mention a six-month lockout, which is not what the current guide says.",
+     "The free Anthropic Academy courses are still the best structured material, and the plan below uses them even if your portal does not require them."
+    ],
+    "res": [
+     {
+      "l": "CCAR-F certification page (exam guide, registration)",
+      "u": "https://anthropic.skilljar.com/claude-certified-architect-foundations-certification",
+      "k": "portal",
+      "n": "Sign in with your partner-company email. The authority for rules, fees and the current guide."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "Partner Academy certification FAQ",
+      "u": "https://anthropic-partners.skilljar.com/page/faq-certifications",
+      "k": "portal",
+      "n": "Rules, pricing tiers and eligibility questions."
+     },
+     {
+      "l": "Pearson VUE: Anthropic exams",
+      "u": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "k": "portal",
+      "n": "Scheduling, online proctoring and exam-day support."
+     },
+     {
+      "l": "Access request (attestation form)",
+      "u": "https://anthropic.skilljar.com/claude-certified-architect-foundations-access-request",
+      "k": "portal",
+      "n": "Only if your certification page still asks for it."
+     },
+     {
+      "l": "How to book the CCAR-F exam, step by step",
+      "u": "https://tutorialsdojo.com/how-to-book-ccar-f-exam/",
+      "k": "comm",
+      "n": "Community walkthrough. Rules may have changed since it was written."
+     }
+    ],
+    "qz": [
+     {
+      "q": "An older blog post says a failed attempt means a six-month wait. What should you rely on?",
+      "o": [
+       "The current exam guide and your Partner Academy page, which give waits of 14, 30 and 90 days after the first three failures",
+       "The blog post, since the writer passed the exam",
+       "Whatever the test center staff tell you on exam day",
+       "The first search result for the retake policy"
+      ],
+      "a": 0,
+      "e": "Policies have changed since launch. The guide’s retake policy is 14, 30 and 90 day waits, with at most four attempts in a rolling twelve months, and the full fee each time."
+     },
+     {
+      "q": "Your credential expires in two weeks. What is the cheapest way to keep it?",
+      "o": [
+       "Complete the free, non-proctored on-time renewal assessment before it lapses",
+       "Retake the full proctored exam",
+       "Take the Professional exam instead",
+       "Nothing, because it renews automatically"
+      ],
+      "a": 0,
+      "e": "The credential lasts 12 months. On-time renewal is free. If it lapses you retake the full exam at the full fee."
+     },
+     {
+      "q": "Which description of the exam structure is correct?",
+      "o": [
+       "60 items in 120 minutes, with four scenarios drawn at random from a bank of six",
+       "40 items in 90 minutes covering all six scenarios",
+       "60 items, with scenarios you choose yourself",
+       "120 items in 60 minutes"
+      ],
+      "a": 0,
+      "e": "Four of the six scenarios appear in your sitting, so every scenario needs preparation. The pass mark is 720 on a 100 to 1000 scale."
+     }
+    ]
+   },
+   {
+    "id": "p0b",
+    "t": "Read the official exam guide, including the appendix",
+    "h": 2.5,
+    "dom": [
+     "d1",
+     "d2",
+     "d3",
+     "d4",
+     "d5"
+    ],
+    "d": "Read the whole guide once and slowly: the five domains, the 30 task statements, the six scenarios, the hands-on exercises, the sample questions with their explanations, and the appendix that lists in-scope and out-of-scope topics. Take notes by task statement. The appendix saves time because it tells you what not to study.",
+    "tips": [
+     "The sample questions’ explanations show the exam’s reasoning: find the root cause, choose the cheapest proportionate fix, and use deterministic enforcement for high-stakes rules.",
+     "Do not spend time on rate limits, streaming, caching internals, vision, authentication or hosting MCP servers. The guide lists them as out of scope."
+    ],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "CCAR-F certification page (exam guide, registration)",
+      "u": "https://anthropic.skilljar.com/claude-certified-architect-foundations-certification",
+      "k": "portal",
+      "n": "Sign in with your partner-company email. The authority for rules, fees and the current guide."
+     },
+     {
+      "l": "Breaking down the five domains",
+      "u": "https://ogkranthi.github.io/claude-certified-architect-domains.html",
+      "k": "comm",
+      "n": "Domain-by-domain summary with the six scenarios mapped to domains."
+     },
+     {
+      "l": "What the 30 task statements are",
+      "u": "https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",
+      "k": "comm",
+      "n": "A task-statement-first study method."
+     },
+     {
+      "l": "Pass report: 738, ten days of prep",
+      "u": "https://verygood.ventures/blog/passing-the-claude-certified-architect-exam/",
+      "k": "rep",
+      "n": "Honest account of how practice scores overpredicted the real exam."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You have two weeks left and a topic feels important but appears in no task statement. What should decide where your time goes?",
+      "o": [
+       "The guide’s task statements and its in-scope and out-of-scope lists",
+       "Your instinct about what matters in production",
+       "Which topic has the most blog posts",
+       "Which Anthropic course is longest"
+      ],
+      "a": 0,
+      "e": "The exam items are written against the guide’s objectives. The appendix also lists topics that will not appear."
+     },
+     {
+      "q": "Which of these is explicitly out of scope?",
+      "o": [
+       "Implementing streaming responses",
+       "Message Batches API trade-offs",
+       "Path-specific rules in Claude Code",
+       "Structured error responses from MCP tools"
+      ],
+      "a": 0,
+      "e": "Streaming, rate limits and quotas, prompt caching details beyond knowing it exists, vision, computer use, authentication and deploying MCP servers are all out of scope."
+     },
+     {
+      "q": "How do the scenarios work in your sitting?",
+      "o": [
+       "Each frames a block of questions, and its questions draw on the domains listed for that scenario",
+       "Each scenario tests exactly one domain",
+       "You pick the four scenarios you know best",
+       "They only appear in the practice exam"
+      ],
+      "a": 0,
+      "e": "Scenarios give a production context. For example, the customer support scenario draws on agent design, tool design and reliability."
+     }
+    ]
+   },
+   {
+    "id": "p0c",
+    "t": "Rate yourself on all 30 task statements",
+    "h": 1,
+    "dom": [
+     "d1",
+     "d2",
+     "d3",
+     "d4",
+     "d5"
+    ],
+    "d": "For each task statement, write one sentence on what a correct answer would look like and mark it red, amber or green. Use the guide’s own terms (stop_reason, isError, fork_session and so on). Red and amber items become your study list. Do not skip the ones you think you know.",
+    "tips": [
+     "Expect most red items in Domains 1, 2 and 5 if you have used agents but never built one."
+    ],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "What the 30 task statements are",
+      "u": "https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",
+      "k": "comm",
+      "n": "A task-statement-first study method."
+     },
+     {
+      "l": "Breaking down the five domains",
+      "u": "https://ogkranthi.github.io/claude-certified-architect-domains.html",
+      "k": "comm",
+      "n": "Domain-by-domain summary with the six scenarios mapped to domains."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You rate every Claude Code topic green because you use it daily. What is the main risk?",
+      "o": [
+       "Daily use gives fluency in the features you reach for and leaves gaps in the ones you do not, such as path-scoped rules or skill frontmatter",
+       "None, because daily use covers the domain",
+       "Claude Code is not on the exam",
+       "The domain is too small to matter"
+      ],
+      "a": 0,
+      "e": "Pass reports describe people who use Claude Code every day and still scored lowest in that domain."
+     },
+     {
+      "q": "Which self-rating method is most reliable?",
+      "o": [
+       "Write what a correct answer looks like in your own words for each task statement and mark the ones you cannot",
+       "Rate a topic green if it feels familiar",
+       "Only rate the highest-weight domains",
+       "Skip topics you have already read about"
+      ],
+      "a": 0,
+      "e": "Writing the answer exposes gaps that familiarity hides."
+     },
+     {
+      "q": "You have limited time, with one weak spot in a 27% domain and another in a 15% domain. A sensible start?",
+      "o": [
+       "The 27% domain, because it carries more items and its ideas recur inside other domains’ scenarios",
+       "The 15% domain, because it is smaller",
+       "Whichever one is easier",
+       "Neither, until after a mock exam"
+      ],
+      "a": 0,
+      "e": "Agentic architecture ideas such as enforcement, delegation and escalation appear across several scenarios."
+     }
+    ]
+   },
+   {
+    "id": "p0d",
+    "t": "Cold baseline on a practice set",
+    "h": 1,
+    "dom": [],
+    "d": "Take a short practice set before you study, using the official practice exam if your portal still offers it, otherwise a free sampler. Use it to learn the question style, not to judge readiness. People who passed said the real questions felt harder than practice and shared none of its content.",
+    "tips": [
+     "Write down why each wrong option is worse, not just why the right one is right.",
+     "The official practice exam’s availability has changed over time. Check your portal."
+    ],
+    "res": [
+     {
+      "l": "Free 20-question CCAR-F sampler",
+      "u": "https://portal.tutorialsdojo.com/product/free-claude-certified-architect-foundations-cca-f-practice-exams-sampler/",
+      "k": "prac",
+      "n": "Independent, not official."
+     },
+     {
+      "l": "Community study guide and mock exams",
+      "u": "https://claudecertificationguide.com/",
+      "k": "prac",
+      "n": "Free timed mocks. Not official."
+     },
+     {
+      "l": "Pass report: 738, ten days of prep",
+      "u": "https://verygood.ventures/blog/passing-the-claude-certified-architect-exam/",
+      "k": "rep",
+      "n": "Honest account of how practice scores overpredicted the real exam."
+     },
+     {
+      "l": "Pass report: July 2026 sitting",
+      "u": "https://szymonpaluch.com/blog/posts/claude-certified-architect-exam",
+      "k": "rep",
+      "n": "Notes on proctoring and question style."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Your cold baseline is 80%. What is the best reading of that number?",
+      "o": [
+       "It is a style check. Pass reports say real questions were harder than practice, and one score says little about domain gaps",
+       "You are ready to book",
+       "The exam must be easy",
+       "Ignore it, since it measures nothing"
+      ],
+      "a": 0,
+      "e": "One passer scored about 930 on repeated practice runs and passed the real exam with 738."
+     },
+     {
+      "q": "You retake the same practice exam three times and your score climbs each time. What are you most likely measuring?",
+      "o": [
+       "Partly recall of that question pool, not only transferable understanding",
+       "Mastery of every domain",
+       "Your speed only",
+       "The difficulty of the real exam"
+      ],
+      "a": 0,
+      "e": "A reused question pool rewards memory of the answers. Treat unseen questions as the honest test."
+     },
+     {
+      "q": "What is the best use of a question you got wrong?",
+      "o": [
+       "Map it to a task statement and explain why each other option is worse",
+       "Memorize the correct letter",
+       "Skip it, since the real exam is different",
+       "Retake immediately until it is right"
+      ],
+      "a": 0,
+      "e": "The exam often offers several technically valid options and asks for the best one, so you need the reason, not the letter."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p1",
+  "title": "Agents and the Agent SDK",
+  "sub": "Domain 1, the biggest at 27%",
+  "desc": "Start with the largest and hardest domain while your energy is high. Build the loop by hand, then a coordinator with subagents, then add hooks that enforce rules. Exercises 1 and 4 in the official guide live here, so do them rather than just reading about them.",
+  "items": [
+   {
+    "id": "p1a",
+    "t": "Course: Building with the Claude API",
+    "h": 8,
+    "dom": [
+     "d4",
+     "d1",
+     "d2"
+    ],
+    "d": "Free Anthropic Academy course on the Messages API, tool use, structured output and evaluation. It is long, around 8 hours with the exercises. Skip the retrieval and streaming sections, which are out of scope. Do the code exercises, because they are the base for the loops and extraction pipelines you build later.",
+    "tips": [
+     "Pass reports consistently credit hands-on building over watching videos.",
+     "If you already build with the API, skim the first half and spend the time on the tool use and evaluation sections."
+    ],
+    "res": [
+     {
+      "l": "Building with the Claude API",
+      "u": "https://anthropic.skilljar.com/claude-with-the-anthropic-api",
+      "k": "course",
+      "n": "Start here."
+     },
+     {
+      "l": "Tool use overview",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "k": "docs",
+      "n": "The request and response round trip for tools."
+     },
+     {
+      "l": "Define tools",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "k": "docs",
+      "n": "Descriptions, schemas and tool design."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Your app receives a response with stop_reason “tool_use”. What must happen before the model can continue?",
+      "o": [
+       "Run the requested tool, then send its output back in a tool_result block as part of the conversation",
+       "Resend the same request unchanged",
+       "Change stop_reason to end_turn in your history",
+       "Start a new conversation with a summary"
+      ],
+      "a": 0,
+      "e": "The response contains tool_use blocks. Your code executes them and returns tool_result blocks so the model can continue."
+     },
+     {
+      "q": "What does max_tokens control?",
+      "o": [
+       "The maximum length of the generated output, not the size of the input context",
+       "The size of the context window",
+       "How many tools can be called",
+       "How concise the model is by design"
+      ],
+      "a": 0,
+      "e": "It caps output tokens. Context size and output length are separate limits."
+     },
+     {
+      "q": "Where does the system prompt go in a Messages API request?",
+      "o": [
+       "In the top-level system parameter",
+       "As the first user message",
+       "Inside the tools array",
+       "In a request header"
+      ],
+      "a": 0,
+      "e": "The system prompt is a separate parameter, not part of the messages list."
+     }
+    ]
+   },
+   {
+    "id": "p1b",
+    "t": "Course: Introduction to Subagents",
+    "h": 1.5,
+    "dom": [
+     "d1"
+    ],
+    "d": "Short free Anthropic Academy course on how subagents work, how to create them and when delegation is worth it. Read the multi-agent research post alongside it, because one of the six scenarios is a multi-agent research system.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Introduction to subagents",
+      "u": "https://anthropic.skilljar.com/introduction-to-subagents",
+      "k": "course",
+      "n": "Start here."
+     },
+     {
+      "l": "How we built our multi-agent research system",
+      "u": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "k": "eng",
+      "n": "Closest real-world match to the multi-agent scenario."
+     },
+     {
+      "l": "Subagents reference",
+      "u": "https://code.claude.com/docs/en/sub-agents",
+      "k": "docs",
+      "n": "Frontmatter, tools and separate contexts."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A synthesis subagent writes a report with no citations, even though the search subagent found sources. What is the most likely cause?",
+      "o": [
+       "The findings and their sources were never passed into the synthesis subagent’s prompt",
+       "The model ignores citation instructions",
+       "The synthesis subagent has too many tools",
+       "Subagents cannot synthesize"
+      ],
+      "a": 0,
+      "e": "Subagents run with isolated context. Anything they need, including findings and source details, must be included in the prompt you give them."
+     },
+     {
+      "q": "Which task is the best fit for a multi-agent design?",
+      "o": [
+       "Breadth-first work with many independent directions whose raw output would overflow a single context",
+       "Tightly coupled steps that all need the same shared context",
+       "A short single-step lookup",
+       "Any task where accuracy matters"
+      ],
+      "a": 0,
+      "e": "Multi-agent systems cost far more tokens, so they pay off on parallelizable, high-value work."
+     },
+     {
+      "q": "What should a subagent hand back to the coordinator?",
+      "o": [
+       "A condensed, structured result with key facts and their sources",
+       "Its full transcript",
+       "Only a success flag",
+       "Its system prompt"
+      ],
+      "a": 0,
+      "e": "A distilled result keeps the coordinator focused, and structured fields keep attribution intact."
+     }
+    ]
+   },
+   {
+    "id": "p1c",
+    "t": "Build the agent loop by hand",
+    "h": 3.5,
+    "dom": [
+     "d1"
+    ],
+    "d": "Implement a loop with the API: send a request, inspect stop_reason, run the requested tools, append the results and repeat. Continue on tool_use and stop on end_turn. Then try the anti-patterns the guide names, such as ending the loop by reading the model’s text or relying on an iteration cap as the main stop signal, and see what breaks. Give the agent three or four tools, including two with similar jobs (the guide’s Exercise 1).",
+    "tips": [
+     "Keep this small and real: an agent that reads a ticket or an issue and proposes a plan is enough.",
+     "A hard iteration limit is still good practice. The exam objects to using it as the primary stopping mechanism."
+    ],
+    "res": [
+     {
+      "l": "Building effective agents",
+      "u": "https://www.anthropic.com/research/building-effective-agents",
+      "k": "eng",
+      "n": "Workflows versus agents, and the common patterns."
+     },
+     {
+      "l": "Handle tool calls",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "k": "docs",
+      "n": "Parsing tool_use and formatting results and errors."
+     },
+     {
+      "l": "Stop reasons",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons",
+      "k": "docs"
+     },
+     {
+      "l": "How the agent loop works",
+      "u": "https://platform.claude.com/docs/en/agent-sdk/agent-loop",
+      "k": "docs"
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Your loop ends when the assistant’s reply contains a phrase like “all done”. In production it sometimes ends early. What is the right fix?",
+      "o": [
+       "Control the loop with stop_reason: continue on tool_use and finish on end_turn",
+       "Add more phrases to check for",
+       "Raise the iteration cap",
+       "Ask the model to print a special token"
+      ],
+      "a": 0,
+      "e": "Parsing natural-language signals is a named anti-pattern. The stop_reason value is the reliable signal."
+     },
+     {
+      "q": "An iteration cap of 10 is the only thing that stops your agent. It sometimes cuts off valid work. What is the best assessment?",
+      "o": [
+       "Keep a cap as a safety backstop, but let stop_reason handling be the primary control",
+       "Raise the cap to 100",
+       "Remove the cap entirely",
+       "Caps are the standard stopping mechanism"
+      ],
+      "a": 0,
+      "e": "A cap guards against runaway loops, but the guide treats it as a backstop rather than the main way to finish."
+     },
+     {
+      "q": "After a tool runs, where should its result go?",
+      "o": [
+       "Appended to the conversation history as a tool_result, so the next request includes it",
+       "Into the system prompt",
+       "Into a separate request with no history",
+       "Discarded, with the tool re-run next turn"
+      ],
+      "a": 0,
+      "e": "The model reasons about its next action from the accumulated history, including tool results."
+     }
+    ]
+   },
+   {
+    "id": "p1d",
+    "t": "Build a coordinator with subagents on the Agent SDK",
+    "h": 5,
+    "dom": [
+     "d1",
+     "d2"
+    ],
+    "d": "Using the Agent SDK, build a coordinator that delegates to at least two subagents, for example web search and document analysis. Define each with an AgentDefinition (description, system prompt, restricted tools). Make sure the coordinator’s allowedTools includes the Task tool, pass findings explicitly in each subagent’s prompt, and have the coordinator emit several Task calls in one response to run them in parallel. Compare the speed to running them one at a time (the guide’s Exercise 4).",
+    "tips": [
+     "Route all subagent communication through the coordinator. That gives you one place for error handling and observability (the hub-and-spoke pattern).",
+     "Subagents do not inherit the coordinator’s history. Put what they need in their prompt."
+    ],
+    "res": [
+     {
+      "l": "Agent SDK overview",
+      "u": "https://code.claude.com/docs/en/agent-sdk",
+      "k": "docs",
+      "n": "Agents, tools, hooks and sessions without writing the loop yourself."
+     },
+     {
+      "l": "Agent SDK subagents",
+      "u": "https://code.claude.com/docs/en/agent-sdk/subagents",
+      "k": "docs",
+      "n": "Defining subagents and passing them context."
+     },
+     {
+      "l": "How we built our multi-agent research system",
+      "u": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "k": "eng",
+      "n": "Closest real-world match to the multi-agent scenario."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A report on “AI in healthcare” covers only radiology. Every subagent worked correctly on its assigned subtopic. Where do you look first?",
+      "o": [
+       "At how the coordinator decomposed the topic",
+       "At the synthesis agent’s formatting",
+       "At the search subagent’s timeout settings",
+       "At the model version"
+      ],
+      "a": 0,
+      "e": "If agents did their assigned work correctly, the gap is in what they were assigned. Narrow decomposition is a classic coordinator failure."
+     },
+     {
+      "q": "Your coordinator never spawns the subagents you defined. Which configuration problem is a likely cause?",
+      "o": [
+       "The coordinator’s allowedTools does not include the Task tool",
+       "Subagents need a different model",
+       "Hooks are disabled",
+       "The coordinator has no system prompt"
+      ],
+      "a": 0,
+      "e": "The Task tool is how subagents are spawned, and the coordinator must be allowed to use it."
+     },
+     {
+      "q": "You want three independent searches to run at the same time. What should the coordinator do?",
+      "o": [
+       "Emit multiple Task tool calls in a single response",
+       "Call one subagent per turn",
+       "Ask one subagent to spawn the others",
+       "Wrap the calls in a loop with delays"
+      ],
+      "a": 0,
+      "e": "Parallel subagent execution comes from several Task calls in one coordinator response."
+     }
+    ]
+   },
+   {
+    "id": "p1e",
+    "t": "Enforce rules with hooks and write handoffs",
+    "h": 2.5,
+    "dom": [
+     "d1"
+    ],
+    "d": "Add a hook that intercepts tool calls and blocks a policy-violating action (for example a refund above a threshold), redirecting to human escalation. Add a prerequisite gate so a downstream tool cannot run until an upstream one returned a verified result. Add a PostToolUse hook that normalizes inconsistent formats from different tools. Finish with a structured handoff summary for a human who cannot see the transcript.",
+    "tips": [
+     "This is the single most repeated idea in the guide: programmatic enforcement over prompt-based guidance when stakes are high."
+    ],
+    "res": [
+     {
+      "l": "Hooks reference",
+      "u": "https://code.claude.com/docs/en/hooks",
+      "k": "docs",
+      "n": "Events, matchers and how to block or approve a tool call."
+     },
+     {
+      "l": "Agent SDK overview",
+      "u": "https://code.claude.com/docs/en/agent-sdk",
+      "k": "docs",
+      "n": "Agents, tools, hooks and sessions without writing the loop yourself."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A support agent sometimes issues refunds without verifying identity first. The cost of a mistake is real money. What is the best fix?",
+      "o": [
+       "A programmatic gate that blocks the refund tool until identity verification has returned a verified customer",
+       "Stronger wording in the system prompt",
+       "Few-shot examples of verifying first",
+       "Lower the temperature"
+      ],
+      "a": 0,
+      "e": "When compliance must be deterministic, prompt instructions still have a non-zero failure rate. Code-level gates do not."
+     },
+     {
+      "q": "Two tools return dates in different formats and the agent sometimes misorders events. What is the best approach?",
+      "o": [
+       "A PostToolUse hook that normalizes the formats before the model sees the results",
+       "Ask the model to convert dates while reasoning",
+       "Drop one of the tools",
+       "Tell users to supply ISO dates"
+      ],
+      "a": 0,
+      "e": "Normalizing in a hook gives the model consistent data every time."
+     },
+     {
+      "q": "A human takes over an escalated case but cannot see the conversation. What should the handoff contain?",
+      "o": [
+       "A structured summary: identifiers, root cause, relevant amounts and a recommended next action",
+       "A link to the full transcript",
+       "Only the latest customer message",
+       "Nothing, since the human will ask again"
+      ],
+      "a": 0,
+      "e": "A handoff has to stand on its own because the human has no access to the earlier context."
+     }
+    ]
+   },
+   {
+    "id": "p1f",
+    "t": "Choose a task decomposition strategy",
+    "h": 1.5,
+    "dom": [
+     "d1"
+    ],
+    "d": "Learn when a fixed prompt chain is right (predictable, multi-aspect work such as per-file review followed by a cross-file pass) and when adaptive decomposition is right (open-ended work where later steps depend on what you find). Sketch the decomposition for a 14-file pull request review, adding tests to a legacy codebase, and a customer message with several problems in it.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Building effective agents",
+      "u": "https://www.anthropic.com/research/building-effective-agents",
+      "k": "eng",
+      "n": "Workflows versus agents, and the common patterns."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You must add tests to an unfamiliar legacy codebase. Which decomposition fits best?",
+      "o": [
+       "Map the structure, find high-impact areas, then build a prioritized plan that adapts as dependencies appear",
+       "A fixed three-step chain written up front",
+       "One very large prompt",
+       "Add tests file by file in alphabetical order"
+      ],
+      "a": 0,
+      "e": "Open-ended work benefits from a plan that changes as you discover things."
+     },
+     {
+      "q": "A small pull request needs a predictable review of style, tests and documentation. Which pattern fits?",
+      "o": [
+       "A fixed prompt chain with one focused step per aspect",
+       "A fully dynamic agent",
+       "A subagent for every line",
+       "A single human reviewer"
+      ],
+      "a": 0,
+      "e": "Predictable multi-aspect work suits prompt chaining."
+     },
+     {
+      "q": "A customer’s message contains a billing error and a delivery problem. What is the best approach?",
+      "o": [
+       "Split it into separate items, investigate each (in parallel when independent) and synthesize one reply",
+       "Handle only the first issue",
+       "Escalate immediately",
+       "Ask the customer to send two messages"
+      ],
+      "a": 0,
+      "e": "Decomposing a multi-concern request lets you resolve each part and still answer coherently."
+     }
+    ]
+   },
+   {
+    "id": "p1g",
+    "t": "Sessions: resume, fork or start fresh",
+    "h": 1,
+    "dom": [
+     "d1",
+     "d5"
+    ],
+    "d": "Know what resuming a named session does, what fork_session gives you (independent branches from a shared analysis, such as comparing two refactoring strategies) and when a fresh session with an injected summary is better than resuming, which is when earlier tool results are stale. When you resume after code changed, tell the agent which files changed.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Run Claude Code programmatically (headless)",
+      "u": "https://code.claude.com/docs/en/headless",
+      "k": "docs",
+      "n": "The -p flag, output formats and sessions."
+     },
+     {
+      "l": "Agent SDK overview",
+      "u": "https://code.claude.com/docs/en/agent-sdk",
+      "k": "docs",
+      "n": "Agents, tools, hooks and sessions without writing the loop yourself."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You analyzed a codebase yesterday and three files changed overnight. What is the best way to continue?",
+      "o": [
+       "Resume and tell the agent which files changed so it re-analyzes only those, or start fresh with a summary if most results are stale",
+       "Resume and say nothing",
+       "Always start fresh with no context",
+       "Delete the old session and guess"
+      ],
+      "a": 0,
+      "e": "Telling the agent what changed prevents it from trusting outdated tool results."
+     },
+     {
+      "q": "You want to compare two refactoring approaches that start from the same analysis. What helps most?",
+      "o": [
+       "fork_session to create independent branches from the shared baseline",
+       "Run both approaches in one session, one after the other",
+       "Open two unrelated fresh sessions",
+       "Ask the model to simulate both"
+      ],
+      "a": 0,
+      "e": "Forking gives each approach the same starting context without cross-contamination."
+     },
+     {
+      "q": "Why can a fresh session with a summary beat resuming?",
+      "o": [
+       "Stale tool results from the earlier session can mislead the agent about the current state",
+       "Resumed sessions drop CLAUDE.md",
+       "Resuming always costs more",
+       "Sessions expire after an hour"
+      ],
+      "a": 0,
+      "e": "When the world has changed, old results are a liability."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p2",
+  "title": "Tools and MCP",
+  "sub": "Domain 2, 18%",
+  "desc": "Small wording changes in a tool description can cause big behavior changes. Build tools, break them with ambiguous requests, then fix them. This phase also covers errors, tool distribution and how MCP servers are configured in Claude Code.",
+  "items": [
+   {
+    "id": "p2a",
+    "t": "Course: Introduction to Model Context Protocol",
+    "h": 2.5,
+    "dom": [
+     "d2"
+    ],
+    "d": "Free Anthropic Academy course on building MCP servers and clients in Python with the three core primitives: tools, resources and prompts. Focus on how the primitives differ and what each is for.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Introduction to Model Context Protocol",
+      "u": "https://anthropic.skilljar.com/introduction-to-model-context-protocol",
+      "k": "course",
+      "n": "Start here."
+     },
+     {
+      "l": "MCP architecture overview",
+      "u": "https://modelcontextprotocol.io/docs/learn/architecture",
+      "k": "docs"
+     },
+     {
+      "l": "Understanding MCP servers",
+      "u": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+      "k": "docs",
+      "n": "Tools, resources and prompts, and who controls each."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Which MCP primitive is best for exposing a catalog of documentation pages or database schemas so the agent can see what exists without exploratory calls?",
+      "o": [
+       "Resources",
+       "Tools",
+       "Prompts",
+       "Sampling"
+      ],
+      "a": 0,
+      "e": "Resources expose content and data as context. Tools are for actions."
+     },
+     {
+      "q": "For a standard Jira integration, which is the better default?",
+      "o": [
+       "Use an existing community MCP server and reserve custom servers for team-specific workflows",
+       "Build a custom server so you control everything",
+       "Avoid MCP and use shell scripts",
+       "Expose the Jira data as prompts"
+      ],
+      "a": 0,
+      "e": "The guide favors existing servers for standard integrations."
+     },
+     {
+      "q": "Which MCP primitive is user-controlled and typically invoked explicitly?",
+      "o": [
+       "Prompts",
+       "Tools",
+       "Resources",
+       "Notifications"
+      ],
+      "a": 0,
+      "e": "Prompts are user-controlled templates. Tools are chosen by the model and resources are supplied as context."
+     }
+    ]
+   },
+   {
+    "id": "p2b",
+    "t": "Write tool descriptions that separate similar tools",
+    "h": 3,
+    "dom": [
+     "d2"
+    ],
+    "d": "Define three or four tools, including two that overlap. Test them with ambiguous requests, then fix the misrouting by rewriting descriptions, renaming tools or splitting a generic tool into purpose-specific ones. Check whether system prompt wording is pulling the agent toward a particular tool.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Writing effective tools for agents",
+      "u": "https://www.anthropic.com/engineering/writing-tools-for-agents",
+      "k": "eng",
+      "n": "Best single read for the tool design domain."
+     },
+     {
+      "l": "Define tools",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "k": "docs",
+      "n": "Descriptions, schemas and tool design."
+     },
+     {
+      "l": "Understanding MCP servers",
+      "u": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+      "k": "docs",
+      "n": "Tools, resources and prompts, and who controls each."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "An agent keeps picking search_notes when it should pick find_documents. Both have a one-line description. What is the best first fix?",
+      "o": [
+       "Rewrite both descriptions to state their inputs, outputs, edge cases and when to use each versus the other",
+       "Add a third tool to arbitrate",
+       "Raise the temperature",
+       "Remove both tools"
+      ],
+      "a": 0,
+      "e": "Descriptions are the main mechanism the model uses to choose a tool. Fixing them is the cheapest, highest-leverage first step."
+     },
+     {
+      "q": "After you rewrite the descriptions, the agent still favors one tool because the system prompt says “always check inventory first when a product is mentioned”. What is going on?",
+      "o": [
+       "Keyword-sensitive wording in the system prompt created an unintended association that overrides the descriptions",
+       "Descriptions are ignored once a system prompt exists",
+       "The tool is broken",
+       "The model is too small"
+      ],
+      "a": 0,
+      "e": "Review the system prompt for instructions that quietly steer tool choice."
+     },
+     {
+      "q": "Which detail most improves a tool that accepts several ID formats?",
+      "o": [
+       "The accepted formats with examples, what it returns and its limits",
+       "The function’s source code",
+       "Only the parameter names",
+       "A short product slogan"
+      ],
+      "a": 0,
+      "e": "Concrete inputs, outputs and boundaries let the model choose and call the tool correctly."
+     }
+    ]
+   },
+   {
+    "id": "p2c",
+    "t": "Return structured errors from tools",
+    "h": 2,
+    "dom": [
+     "d2",
+     "d5"
+    ],
+    "d": "Return errors that let the agent decide what to do: an isError flag, a category (transient, validation, business, permission), a retryable flag and a plain-language message. Make a failed lookup look different from a successful lookup with no matches. Let subagents recover from transient failures locally and pass up only what they cannot fix, with partial results and what they tried.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Understanding MCP servers",
+      "u": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+      "k": "docs",
+      "n": "Tools, resources and prompts, and who controls each."
+     },
+     {
+      "l": "Define tools",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "k": "docs",
+      "n": "Descriptions, schemas and tool design."
+     },
+     {
+      "l": "Handle tool calls",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls",
+      "k": "docs",
+      "n": "Parsing tool_use and formatting results and errors."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A tool returns “Operation failed” for timeouts, bad input and policy rejections alike. What is the main problem?",
+      "o": [
+       "The agent cannot tell retryable failures from non-retryable ones and picks the wrong recovery",
+       "The messages are too long",
+       "The agent will crash",
+       "There is no problem, since the failure is reported"
+      ],
+      "a": 0,
+      "e": "Structured categories and a retryable flag let the agent retry transient failures and explain business ones."
+     },
+     {
+      "q": "A search tool finds no matching records. How should it respond?",
+      "o": [
+       "Return a successful empty result so the agent knows the query worked but found nothing",
+       "Return an error",
+       "Return a timeout",
+       "Retry three times and then fail"
+      ],
+      "a": 0,
+      "e": "An empty result is valid information. Treating it as an error sends the agent down the wrong recovery path."
+     },
+     {
+      "q": "A business rule blocks a refund because the return window has passed. What should the tool return?",
+      "o": [
+       "A non-retryable error with a customer-friendly explanation, so the agent explains instead of retrying",
+       "A transient error flagged retryable",
+       "An empty success",
+       "A raw stack trace"
+      ],
+      "a": 0,
+      "e": "Business errors should not be retried, and the agent needs wording it can pass on."
+     }
+    ]
+   },
+   {
+    "id": "p2d",
+    "t": "Distribute tools and choose tool_choice settings",
+    "h": 2,
+    "dom": [
+     "d2"
+    ],
+    "d": "Give each subagent only the tools for its role. Too many tools (the guide’s example is 18 instead of 4 or 5) degrade selection, and tools outside a role invite misuse. Know tool_choice auto, any and forced selection. Know when to use Grep (content), Glob (path patterns), Read and Write, and Edit, and the fallback when Edit cannot find unique text.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Define tools",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "k": "docs",
+      "n": "Descriptions, schemas and tool design."
+     },
+     {
+      "l": "Strict tool use",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "k": "docs",
+      "n": "Schema-validated tool names and inputs."
+     },
+     {
+      "l": "Agent SDK overview",
+      "u": "https://code.claude.com/docs/en/agent-sdk",
+      "k": "docs",
+      "n": "Agents, tools, hooks and sessions without writing the loop yourself."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A synthesis subagent keeps attempting web searches. What is the best design change?",
+      "o": [
+       "Restrict its tools to its role, with a narrow cross-role tool for its most frequent need",
+       "Give it more tools",
+       "Add a longer instruction not to search",
+       "Switch to a larger model"
+      ],
+      "a": 0,
+      "e": "Scoped tool access reduces misuse and decision complexity."
+     },
+     {
+      "q": "You need the model to always call a tool rather than reply in plain text, but the right tool varies. Which setting?",
+      "o": [
+       "tool_choice “any”",
+       "tool_choice “auto”",
+       "A forced specific tool",
+       "Prefill the first character"
+      ],
+      "a": 0,
+      "e": "Auto may return text. Any guarantees a tool call and lets the model choose which."
+     },
+     {
+      "q": "You need to find every caller of a function across a large repository. Which built-in tool first?",
+      "o": [
+       "Grep",
+       "Glob",
+       "Read every file",
+       "Write"
+      ],
+      "a": 0,
+      "e": "Grep searches file contents. Glob matches file paths."
+     }
+    ]
+   },
+   {
+    "id": "p2e",
+    "t": "Configure MCP servers in Claude Code",
+    "h": 2.5,
+    "dom": [
+     "d2",
+     "d3"
+    ],
+    "d": "Configure a shared server in the project’s .mcp.json with environment variable expansion for secrets, and a personal experimental server in your user-level config. Check that both are available together. Write detailed tool descriptions so the agent prefers a more capable MCP tool over a built-in one when that is right.",
+    "tips": [],
+    "res": [
+     {
+      "l": "MCP in Claude Code",
+      "u": "https://code.claude.com/docs/en/mcp",
+      "k": "docs",
+      "n": "Scopes, project-shared servers and how tools load."
+     },
+     {
+      "l": "Understanding MCP servers",
+      "u": "https://modelcontextprotocol.io/docs/learn/server-concepts",
+      "k": "docs",
+      "n": "Tools, resources and prompts, and who controls each."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A team shares an MCP server whose token must not be committed. What is the best setup?",
+      "o": [
+       "Project-level .mcp.json that uses environment variable expansion for the token",
+       "Hard-code the token in .mcp.json",
+       "Put the token in CLAUDE.md",
+       "Let each developer edit their own copy of the file"
+      ],
+      "a": 0,
+      "e": "Expansion keeps the config shareable and the secret out of git."
+     },
+     {
+      "q": "Where do you configure an experimental server only you use?",
+      "o": [
+       "User-level configuration, not the project file",
+       "The project .mcp.json",
+       "CLAUDE.md",
+       "A skill"
+      ],
+      "a": 0,
+      "e": "User scope keeps personal servers out of shared version control."
+     },
+     {
+      "q": "The agent keeps using Grep instead of a more capable MCP search tool. What is the best first fix?",
+      "o": [
+       "Improve the MCP tool’s description to explain what it does better and what it returns",
+       "Remove Grep",
+       "Add few-shot examples to every prompt",
+       "Disable all built-in tools"
+      ],
+      "a": 0,
+      "e": "Detailed descriptions help the agent choose the better tool."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p3",
+  "title": "Claude Code configuration",
+  "sub": "Domain 3, 20%",
+  "desc": "You use Claude Code every day, but the exam asks about specifics: where configuration lives, what is shared with the team, how rules load, skill frontmatter and how to run it in CI. People who use it daily still lost marks here, so do not skip this phase.",
+  "items": [
+   {
+    "id": "p3a",
+    "t": "Course: Claude Code in Action",
+    "h": 2.5,
+    "dom": [
+     "d3"
+    ],
+    "d": "Free Anthropic Academy course. Skim what you already do daily and slow down on configuration, plan mode, context management and running it unattended.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Claude Code in Action",
+      "u": "https://anthropic.skilljar.com/claude-code-in-action",
+      "k": "course",
+      "n": "Start here."
+     },
+     {
+      "l": "Permission modes and plan mode",
+      "u": "https://code.claude.com/docs/en/permission-modes",
+      "k": "docs",
+      "n": "What each mode allows and when to use plan mode."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You must migrate a library across 45 or more files, and there are several workable approaches. How should you begin?",
+      "o": [
+       "Use plan mode to explore the code and design the approach before editing",
+       "Start with direct execution and see what happens",
+       "Run it headless in CI",
+       "Add a formatter hook"
+      ],
+      "a": 0,
+      "e": "Large, multi-file work with architectural choices benefits from planning first."
+     },
+     {
+      "q": "You need a one-function fix with a clear stack trace. Which mode fits?",
+      "o": [
+       "Direct execution",
+       "Plan mode with a long design phase",
+       "A forked session",
+       "A custom subagent"
+      ],
+      "a": 0,
+      "e": "Simple, well-scoped changes do not need the overhead of planning."
+     },
+     {
+      "q": "A long session is cluttered and quality is dropping. What helps most?",
+      "o": [
+       "Compact with direction about what to keep, or push verbose exploration into a subagent",
+       "Restart and re-explain with no summary",
+       "Raise the temperature",
+       "Disable CLAUDE.md"
+      ],
+      "a": 0,
+      "e": "Compaction and delegation both reduce clutter while keeping the important facts."
+     }
+    ]
+   },
+   {
+    "id": "p3b",
+    "t": "Course: Introduction to Agent Skills",
+    "h": 1.5,
+    "dom": [
+     "d3"
+    ],
+    "d": "Free Anthropic Academy course on building, configuring and sharing skills, and how they differ from CLAUDE.md, hooks and subagents.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Introduction to agent skills",
+      "u": "https://anthropic.skilljar.com/introduction-to-agent-skills",
+      "k": "course",
+      "n": "Start here."
+     },
+     {
+      "l": "Skills reference",
+      "u": "https://code.claude.com/docs/en/skills",
+      "k": "docs",
+      "n": "Frontmatter fields and how invocation works."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A 40-line deployment checklist matters only when deploying. Where should it live?",
+      "o": [
+       "In a skill, so it loads when relevant",
+       "In CLAUDE.md so it is always loaded",
+       "In settings.json",
+       "In a PostToolUse hook"
+      ],
+      "a": 0,
+      "e": "CLAUDE.md is for guidance that applies to almost every task. Skills are for task-specific workflows."
+     },
+     {
+      "q": "A skill never triggers automatically. What should you check first?",
+      "o": [
+       "Its description, which tells Claude when the skill applies",
+       "The API rate limit",
+       "The model temperature",
+       "The size of the context window"
+      ],
+      "a": 0,
+      "e": "A vague or mismatched description is the most common cause."
+     },
+     {
+      "q": "What is a skill in Claude Code?",
+      "o": [
+       "A folder with a SKILL.md file of reusable instructions that can be invoked by name or matched to a task",
+       "A compiled plugin binary",
+       "A script that runs on every tool call",
+       "An MCP server"
+      ],
+      "a": 0,
+      "e": "Skills are instructions with optional supporting files."
+     }
+    ]
+   },
+   {
+    "id": "p3c",
+    "t": "CLAUDE.md hierarchy, imports and path-scoped rules",
+    "h": 3,
+    "dom": [
+     "d3"
+    ],
+    "d": "In a real repo, set up user, project and directory-level CLAUDE.md files, split a large file with @import, and create rules under .claude/rules/ with path globs so conventions load only when matching files are edited (the guide’s Exercise 2). Use /memory to see which files actually loaded. Decide what belongs in CLAUDE.md as guidance and what must be enforced with permissions or hooks.",
+    "tips": [
+     "Passers who use Claude Code daily still named “what belongs in CLAUDE.md versus permissions or hooks” as a weak spot."
+    ],
+    "res": [
+     {
+      "l": "Manage Claude’s memory (CLAUDE.md, rules)",
+      "u": "https://code.claude.com/docs/en/memory",
+      "k": "docs",
+      "n": "How files load, imports and rules."
+     },
+     {
+      "l": "Permissions",
+      "u": "https://code.claude.com/docs/en/permissions",
+      "k": "docs",
+      "n": "Allow, ask and deny rules."
+     },
+     {
+      "l": "Settings and scopes",
+      "u": "https://code.claude.com/docs/en/settings",
+      "k": "docs",
+      "n": "Which file applies where, shared or personal."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A new teammate is not getting the testing conventions you added. What is the most likely cause?",
+      "o": [
+       "The instructions are in your user-level CLAUDE.md, which is not shared through version control",
+       "Plan mode is enabled",
+       "Hooks are disabled",
+       "Their model is older"
+      ],
+      "a": 0,
+      "e": "Home-directory instructions apply only to you. Project-level files travel with the repo."
+     },
+     {
+      "q": "Infrastructure files are spread across several directories and their conventions should load only when those files are edited. Which is best?",
+      "o": [
+       "A rule file under .claude/rules/ with path globs in its frontmatter",
+       "The root CLAUDE.md, always loaded",
+       "A CLAUDE.md in every directory",
+       "Asking developers to paste the conventions"
+      ],
+      "a": 0,
+      "e": "Path-scoped rules load conditionally and work across directories."
+     },
+     {
+      "q": "A rule must never be broken, for example never editing generated files. Where should it be enforced?",
+      "o": [
+       "In a permission deny rule or a hook that blocks the action",
+       "A sentence in CLAUDE.md",
+       "A longer prompt",
+       "A skill"
+      ],
+      "a": 0,
+      "e": "CLAUDE.md is guidance. Permissions and hooks enforce limits regardless of what the model decides."
+     },
+     {
+      "q": "Claude’s behavior differs between sessions and you suspect different instructions are loading. What is the first diagnostic step?",
+      "o": [
+       "Use /memory to see which memory files are loaded",
+       "Reinstall Claude Code",
+       "Switch to a larger model",
+       "Increase the context window"
+      ],
+      "a": 0,
+      "e": "/memory shows what is actually loaded, which is better than guessing."
+     }
+    ]
+   },
+   {
+    "id": "p3d",
+    "t": "Slash commands and skills in detail",
+    "h": 2,
+    "dom": [
+     "d3"
+    ],
+    "d": "Create a project command under .claude/commands/ so everyone gets it on pull, and a personal one in your home directory. Build a skill with context: fork, allowed-tools and argument-hint frontmatter, and create a personal variant under a different name so teammates are unaffected. Decide when something should be a skill and when it should be CLAUDE.md.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Skills reference",
+      "u": "https://code.claude.com/docs/en/skills",
+      "k": "docs",
+      "n": "Frontmatter fields and how invocation works."
+     },
+     {
+      "l": "Subagents reference",
+      "u": "https://code.claude.com/docs/en/sub-agents",
+      "k": "docs",
+      "n": "Frontmatter, tools and separate contexts."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A skill dumps long exploratory output into your main conversation. Which frontmatter helps most?",
+      "o": [
+       "context: fork, which runs the skill in an isolated context",
+       "argument-hint",
+       "Moving it to CLAUDE.md",
+       "Raising max tokens"
+      ],
+      "a": 0,
+      "e": "Forking keeps verbose or exploratory output out of the main session."
+     },
+     {
+      "q": "You want a skill to be unable to run destructive commands. What is the right setting?",
+      "o": [
+       "Restrict its tools with allowed-tools",
+       "A comment in SKILL.md asking for caution",
+       "Plan mode only",
+       "A hook on every prompt"
+      ],
+      "a": 0,
+      "e": "allowed-tools limits what the skill can use while it runs."
+     },
+     {
+      "q": "You want your own variation of a team skill without changing what teammates get. What do you do?",
+      "o": [
+       "Create a personal skill under your home directory with a different name",
+       "Edit the project skill",
+       "Delete the team skill",
+       "Fork the repository"
+      ],
+      "a": 0,
+      "e": "Personal skills live outside the repo and can be named differently to avoid overriding the shared one."
+     }
+    ]
+   },
+   {
+    "id": "p3e",
+    "t": "Plan mode, the Explore subagent and iterative refinement",
+    "h": 2,
+    "dom": [
+     "d3"
+    ],
+    "d": "Try plan mode against direct execution on a single-file fix, a multi-file migration and a feature with several valid designs. Use the Explore subagent for noisy discovery. Practice iterative refinement: concrete input and output examples, test-driven iteration and the interview pattern, where Claude asks you questions first.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Permission modes and plan mode",
+      "u": "https://code.claude.com/docs/en/permission-modes",
+      "k": "docs",
+      "n": "What each mode allows and when to use plan mode."
+     },
+     {
+      "l": "Subagents reference",
+      "u": "https://code.claude.com/docs/en/sub-agents",
+      "k": "docs",
+      "n": "Frontmatter, tools and separate contexts."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A natural-language description of a data transformation is interpreted inconsistently. What helps most?",
+      "o": [
+       "Two or three concrete input and output examples",
+       "A longer prose description",
+       "Switching to plan mode",
+       "Adding more tools"
+      ],
+      "a": 0,
+      "e": "Examples communicate transformations more reliably than prose when prose is read inconsistently."
+     },
+     {
+      "q": "You are building in an unfamiliar area, such as cache invalidation, and may be missing considerations. Which pattern helps?",
+      "o": [
+       "The interview pattern: have Claude ask you questions before it implements",
+       "Direct execution with auto-accept",
+       "A formatting hook",
+       "A larger context window"
+      ],
+      "a": 0,
+      "e": "Questions surface design considerations you had not thought of."
+     },
+     {
+      "q": "You have three bugs that interact with each other. How should you hand them over?",
+      "o": [
+       "In one detailed message, since fixing one changes the others",
+       "One at a time in separate sessions",
+       "Skip the ones that look minor",
+       "Only the first, and wait"
+      ],
+      "a": 0,
+      "e": "Interacting problems should be addressed together. Independent ones can be fixed sequentially."
+     }
+    ]
+   },
+   {
+    "id": "p3f",
+    "t": "Claude Code in CI/CD",
+    "h": 2.5,
+    "dom": [
+     "d3",
+     "d4"
+    ],
+    "d": "Run Claude Code in a pipeline: the non-interactive -p flag, JSON output with a schema for findings you can post as inline comments, project context from CLAUDE.md, prior findings in context on re-runs so you do not post duplicates, and existing tests in context so generated tests do not repeat scenarios. Use an independent review instance rather than letting the generating session review itself.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Run Claude Code programmatically (headless)",
+      "u": "https://code.claude.com/docs/en/headless",
+      "k": "docs",
+      "n": "The -p flag, output formats and sessions."
+     },
+     {
+      "l": "Claude Code GitHub Actions",
+      "u": "https://code.claude.com/docs/en/github-actions",
+      "k": "docs",
+      "n": "Setup, @claude mentions and workflow examples."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Your pipeline needs machine-readable review findings that it can post as inline pull request comments. Which combination fits?",
+      "o": [
+       "Non-interactive -p with JSON output and a JSON schema",
+       "Interactive mode driven by an expect script",
+       "Free-form text parsed with regular expressions",
+       "Markdown tables"
+      ],
+      "a": 0,
+      "e": "The -p flag avoids interactive hangs, and JSON output with a schema gives parseable findings."
+     },
+     {
+      "q": "The same session that wrote the code also reviews it and rarely finds problems. Why, and what is the fix?",
+      "o": [
+       "It keeps its generation reasoning and is less likely to question its decisions, so use an independent review instance",
+       "The model is too small",
+       "Hooks are missing",
+       "Add more output tokens"
+      ],
+      "a": 0,
+      "e": "A fresh instance without the generator’s reasoning catches more subtle issues."
+     },
+     {
+      "q": "Re-running the review after new commits posts duplicate comments. What is the best fix?",
+      "o": [
+       "Include the prior findings in context and ask for only new or still-unaddressed issues",
+       "Delete the old comments first",
+       "Lower the temperature",
+       "Disable repeated reviews"
+      ],
+      "a": 0,
+      "e": "Giving the model what was already reported prevents repeats."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p4",
+  "title": "Prompting, structured output and batches",
+  "sub": "Domain 4, 20%",
+  "desc": "This domain is about precision and consistency: criteria that cut false positives, examples for ambiguous cases, schemas that cannot be satisfied by making things up, retry loops that know their limits and choosing between batch and real-time processing. One passer with strong tool and Claude Code skills still scored lowest here.",
+  "items": [
+   {
+    "id": "p4a",
+    "t": "Explicit criteria to cut false positives",
+    "h": 1.5,
+    "dom": [
+     "d4"
+    ],
+    "d": "Replace vague instructions (“be conservative”, “only report high-confidence findings”) with categorical criteria: what to report, such as bugs and security, and what to skip, such as minor style. Define severity levels with concrete code examples. If one category produces many false positives, turn it off temporarily to protect developer trust while you improve its prompt.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Be clear and direct",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct",
+      "k": "docs"
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A review bot’s false positives are eroding trust. Which prompt change helps most?",
+      "o": [
+       "Specific categorical criteria: what to report, what to skip and examples of each",
+       "Add “be conservative”",
+       "Ask for a confidence score and filter on it",
+       "Make the comments shorter"
+      ],
+      "a": 0,
+      "e": "General instructions like “be conservative” do not improve precision the way concrete criteria do."
+     },
+     {
+      "q": "One category (naming style) is mostly noise, while security findings are accurate. What should you do?",
+      "o": [
+       "Temporarily disable the noisy category while you improve its prompt",
+       "Disable the whole bot",
+       "Raise one global threshold",
+       "Ignore developer feedback"
+      ],
+      "a": 0,
+      "e": "Fixing one category keeps trust in the accurate ones."
+     },
+     {
+      "q": "Severity labels are inconsistent between runs. What is the best fix?",
+      "o": [
+       "Define each severity level with concrete code examples",
+       "Add more adjectives to the prompt",
+       "Use a larger model only",
+       "Ask the model to be consistent"
+      ],
+      "a": 0,
+      "e": "Concrete examples anchor what each level means."
+     }
+    ]
+   },
+   {
+    "id": "p4b",
+    "t": "Few-shot examples for ambiguous cases",
+    "h": 1.5,
+    "dom": [
+     "d4"
+    ],
+    "d": "Write two to four examples that target ambiguous situations and show why one action was chosen over plausible alternatives. Use examples to demonstrate the exact output format, to separate acceptable patterns from genuine issues, and to show correct extraction from documents with different layouts.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Use examples (multishot prompting)",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/multishot-prompting",
+      "k": "docs",
+      "n": "How many examples and how to format them."
+     },
+     {
+      "l": "System prompts and roles",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/system-prompts",
+      "k": "docs"
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Where do few-shot examples add the most value?",
+      "o": [
+       "In ambiguous cases, showing why one option was chosen over plausible alternatives",
+       "In trivial cases the model already handles",
+       "As a replacement for the output schema",
+       "In place of tool descriptions"
+      ],
+      "a": 0,
+      "e": "Examples teach judgment for borderline inputs, which instructions convey poorly."
+     },
+     {
+      "q": "Extraction misses values in documents that put citations inline instead of in a bibliography. What helps most?",
+      "o": [
+       "Examples showing correct extraction from both layouts",
+       "A longer system prompt",
+       "A lower max_tokens",
+       "Deleting the schema"
+      ],
+      "a": 0,
+      "e": "Varied examples help the model handle varied structures."
+     },
+     {
+      "q": "Why do good few-shot examples help on inputs you did not list?",
+      "o": [
+       "They help the model generalize the judgment instead of matching only the listed cases",
+       "They increase the temperature",
+       "They are stored as tools",
+       "They replace validation"
+      ],
+      "a": 0,
+      "e": "The aim is transferable judgment, not memorized cases."
+     }
+    ]
+   },
+   {
+    "id": "p4c",
+    "t": "Structured output with tool_use and JSON schemas",
+    "h": 3.5,
+    "dom": [
+     "d4"
+    ],
+    "d": "Build the first half of the guide’s Exercise 3: define an extraction tool with required and optional fields, an enum with an “other” plus detail pattern and nullable fields for information that may be missing. Process documents where fields are absent and confirm you get null rather than invented values. Note what tool_use guarantees (valid structure) and what it does not (correct meaning).",
+    "tips": [],
+    "res": [
+     {
+      "l": "Structured outputs",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "k": "docs",
+      "n": "Schema-constrained JSON and its limits."
+     },
+     {
+      "l": "Strict tool use",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/strict-tool-use",
+      "k": "docs",
+      "n": "Schema-validated tool names and inputs."
+     },
+     {
+      "l": "Define tools",
+      "u": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools",
+      "k": "docs",
+      "n": "Descriptions, schemas and tool design."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Your schema makes invoice_date required, and the model invents dates when documents lack one. What is the best change?",
+      "o": [
+       "Make the field nullable or optional so absence is a valid answer",
+       "Add “do not hallucinate” to the prompt",
+       "Raise the temperature",
+       "Remove the field"
+      ],
+      "a": 0,
+      "e": "Required fields push the model to fabricate a value to satisfy the schema."
+     },
+     {
+      "q": "What does tool_use with a strict JSON schema guarantee?",
+      "o": [
+       "Schema-valid structure, but not that the values are semantically correct",
+       "That values are factually correct",
+       "That line items sum to the total",
+       "Nothing about structure"
+      ],
+      "a": 0,
+      "e": "It removes syntax errors. Semantic errors, such as a wrong field or totals that do not add up, still need validation."
+     },
+     {
+      "q": "The document type is unknown, you have several extraction schemas, and the model must always call one. Which setting?",
+      "o": [
+       "tool_choice “any”",
+       "tool_choice “auto”",
+       "No tools at all",
+       "A single forced tool"
+      ],
+      "a": 0,
+      "e": "Any guarantees a tool call and lets the model pick the matching schema."
+     },
+     {
+      "q": "A category field may gain new values over time. What is a good schema pattern?",
+      "o": [
+       "An enum with an “other” value plus a free-text detail field",
+       "Free text only",
+       "A very large fixed enum",
+       "Remove the field"
+      ],
+      "a": 0,
+      "e": "It keeps the data structured while allowing for the unexpected."
+     }
+    ]
+   },
+   {
+    "id": "p4d",
+    "t": "Validation and retry loops",
+    "h": 2.5,
+    "dom": [
+     "d4",
+     "d5"
+    ],
+    "d": "Validate extractions (for example with Pydantic) and, on failure, send a follow-up request with the original document, the failed extraction and the specific errors. Learn when retries help (format and structure problems) and when they cannot (the information is not in the source). Add a calculated total beside the stated total and a conflict flag to catch inconsistent sources.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Structured outputs",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "k": "docs",
+      "n": "Schema-constrained JSON and its limits."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Validation fails because a required value appears only in an external document that was not provided. What should you do?",
+      "o": [
+       "Do not retry, because the information is absent. Mark it missing or route it for review",
+       "Retry with error feedback until it passes",
+       "Raise the temperature",
+       "Switch to a larger model"
+      ],
+      "a": 0,
+      "e": "Retries fix format and structure problems. They cannot recover information that is not there."
+     },
+     {
+      "q": "What belongs in a retry request?",
+      "o": [
+       "The original document, the failed extraction and the specific validation errors",
+       "Just “try again”",
+       "A different schema",
+       "Only the error count"
+      ],
+      "a": 0,
+      "e": "Specific feedback lets the model correct the actual problem."
+     },
+     {
+      "q": "A document’s stated total does not match the sum of its line items. Which design catches this?",
+      "o": [
+       "Extract a calculated total alongside the stated total and flag any discrepancy",
+       "Trust the stated total",
+       "Drop the field",
+       "Retry silently forever"
+      ],
+      "a": 0,
+      "e": "Self-consistency fields make semantic errors visible."
+     }
+    ]
+   },
+   {
+    "id": "p4e",
+    "t": "Batch processing with the Message Batches API",
+    "h": 2.5,
+    "dom": [
+     "d4"
+    ],
+    "d": "Learn the trade-off: 50% cost savings, up to a 24-hour window, no guaranteed latency, results matched by custom_id and no multi-turn tool calling inside a request. Blocking workflows such as pre-merge checks need synchronous calls. Submit a batch of about 100 documents, resubmit only the failures by custom_id after changing what caused them (for example chunking oversized documents) and work out submission frequency from an SLA.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Batch processing",
+      "u": "https://platform.claude.com/docs/en/build-with-claude/batch-processing",
+      "k": "docs",
+      "n": "Message Batches API. Use the site search if the link has moved."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A manager wants to move a blocking pre-merge check to the Batches API to save 50%. What do you say?",
+      "o": [
+       "Keep it synchronous, because batches can take up to 24 hours and have no latency guarantee",
+       "Agree, since batch is usually fast",
+       "Agree, but poll every second",
+       "Agree, with a timeout fallback for every request"
+      ],
+      "a": 0,
+      "e": "Batch suits latency-tolerant work. Developers waiting on a merge cannot use it."
+     },
+     {
+      "q": "Which workload is a good fit for batch processing?",
+      "o": [
+       "Nightly test generation or a weekly audit",
+       "A chat assistant answering users",
+       "A pre-merge check",
+       "An interactive code review"
+      ],
+      "a": 0,
+      "e": "Overnight and weekly jobs can wait."
+     },
+     {
+      "q": "Six documents in a 100-document batch fail because they exceed the context limit. What is the best response?",
+      "o": [
+       "Resubmit only those six by custom_id after chunking them",
+       "Resubmit the whole batch",
+       "Drop them silently",
+       "Switch the entire workload to real time"
+      ],
+      "a": 0,
+      "e": "custom_id lets you correlate results and retry only the failures."
+     },
+     {
+      "q": "Which is NOT supported inside a single batch request?",
+      "o": [
+       "Executing tools mid-request and returning their results for another turn",
+       "Including a system prompt",
+       "Using custom_id",
+       "Polling for completion"
+      ],
+      "a": 0,
+      "e": "Batch requests cannot do multi-turn tool calling within a single request."
+     }
+    ]
+   },
+   {
+    "id": "p4f",
+    "t": "Multi-pass and independent review",
+    "h": 1,
+    "dom": [
+     "d4"
+    ],
+    "d": "Split large reviews into per-file local passes plus a separate cross-file integration pass, so you avoid attention dilution and contradictory comments. Understand why an independent instance beats self-review, and why requiring agreement across repeated runs can hide real bugs.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "Building effective agents",
+      "u": "https://www.anthropic.com/research/building-effective-agents",
+      "k": "eng",
+      "n": "Workflows versus agents, and the common patterns."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A single-pass review of a 20-file pull request goes deep on early files, shallow on later ones and contradicts itself on identical patterns. What is the best fix?",
+      "o": [
+       "Run per-file passes for local issues, then a separate cross-file integration pass",
+       "Use a model with a bigger context window",
+       "Ask developers to split the pull request",
+       "Run it three times and keep only the repeats"
+      ],
+      "a": 0,
+      "e": "The cause is attention dilution. Focused passes give consistent depth."
+     },
+     {
+      "q": "Why have a second, independent instance review generated code?",
+      "o": [
+       "It does not carry the generator’s reasoning, so it is more likely to question the decisions",
+       "It is cheaper",
+       "It is required by the API",
+       "It runs faster"
+      ],
+      "a": 0,
+      "e": "Self-review in the same session is biased by its own earlier reasoning."
+     },
+     {
+      "q": "You run three reviews and only post issues found at least twice. What is the main risk?",
+      "o": [
+       "Real bugs that are caught only intermittently get suppressed",
+       "It costs too little",
+       "It only works for style issues",
+       "It produces too many comments"
+      ],
+      "a": 0,
+      "e": "Requiring consensus filters out true positives that a single pass finds only some of the time."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p5",
+  "title": "Context, escalation and reliability",
+  "sub": "Domain 5, 15%",
+  "desc": "This domain is about keeping the right information in front of the model, deciding when a human takes over and failing well across agents. It is not about API retry plumbing: rate limits and caching details are out of scope. Two pass reports named long-session context handling as a gap.",
+  "items": [
+   {
+    "id": "p5a",
+    "t": "Preserve critical context across long interactions",
+    "h": 2.5,
+    "dom": [
+     "d5"
+    ],
+    "d": "Learn the failure modes: progressive summarization that blurs numbers, dates and promises, the “lost in the middle” effect, and tool output that piles up (40 fields when 5 matter). Practice the fixes: a persistent case-facts block outside summarized history, trimming tool output, key findings at the start with clear section headers, and structured subagent outputs with metadata.",
+    "tips": [
+     "The 865 passer named long codebase exploration (subagents, scratchpad files, targeted reads) as a weak area."
+    ],
+    "res": [
+     {
+      "l": "Effective context engineering for AI agents",
+      "u": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "k": "eng",
+      "n": "Compaction, note-taking and subagents for long tasks."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "After repeated summarization, the agent forgets a customer’s stated refund amount and deadline. What is the best architectural fix?",
+      "o": [
+       "Keep amounts, dates, IDs and statuses in a persistent case-facts block included in every prompt, outside the summarized history",
+       "Write longer summaries",
+       "Switch to a bigger model",
+       "Restart the conversation"
+      ],
+      "a": 0,
+      "e": "Summaries compress details. Critical facts need their own protected place."
+     },
+     {
+      "q": "Order lookups return 40 fields but only five matter, and context fills with noise. What is the best fix?",
+      "o": [
+       "Trim tool output to the relevant fields before it accumulates",
+       "Raise max_tokens",
+       "Summarize only at the very end",
+       "Ignore it"
+      ],
+      "a": 0,
+      "e": "Verbose outputs consume budget disproportionate to their value."
+     },
+     {
+      "q": "A long aggregated input causes the model to omit findings from its middle. What is the best mitigation?",
+      "o": [
+       "Put a key-findings summary first and organize the details under explicit headers",
+       "Shuffle the sections",
+       "Make the prompt longer",
+       "Delete the middle sections"
+      ],
+      "a": 0,
+      "e": "Models handle the start and end of long inputs more reliably than the middle."
+     }
+    ]
+   },
+   {
+    "id": "p5b",
+    "t": "Escalation and ambiguity resolution",
+    "h": 2,
+    "dom": [
+     "d5",
+     "d1"
+    ],
+    "d": "Learn the triggers: an explicit request for a human (honor it immediately), a policy that is silent or ambiguous, and no meaningful progress. Know why sentiment and self-reported confidence are unreliable proxies for case complexity, and why multiple matches call for asking for another identifier rather than guessing. Practice writing escalation criteria with examples.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "Building effective agents",
+      "u": "https://www.anthropic.com/research/building-effective-agents",
+      "k": "eng",
+      "n": "Workflows versus agents, and the common patterns."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A customer says “I want a human”, and the agent can see an easy fix. What should it do?",
+      "o": [
+       "Escalate immediately and honor the request",
+       "Try to resolve it first",
+       "Ask why they want a human",
+       "Offer a discount"
+      ],
+      "a": 0,
+      "e": "An explicit request for a human should be honored without first attempting investigation."
+     },
+     {
+      "q": "Your policy covers adjustments to your own prices, and a customer asks for a competitor price match. What is the best behavior?",
+      "o": [
+       "Escalate, because the policy is silent on this request",
+       "Approve it to keep the customer",
+       "Deny it without explanation",
+       "Guess based on similar cases"
+      ],
+      "a": 0,
+      "e": "Policy gaps are an escalation trigger."
+     },
+     {
+      "q": "A lookup returns three customers with the same name. What should the agent do?",
+      "o": [
+       "Ask for an additional identifier to disambiguate",
+       "Pick the most recent",
+       "Pick the first result",
+       "Always escalate"
+      ],
+      "a": 0,
+      "e": "Do not choose by heuristic when the stakes involve the wrong account."
+     },
+     {
+      "q": "An agent uses its own 1 to 10 confidence score to decide when to escalate, and it escalates easy cases while attempting hard ones. Why is this unreliable?",
+      "o": [
+       "Self-reported confidence is poorly calibrated, especially on hard cases",
+       "Confidence scores cost too many tokens",
+       "Scores only work on easy cases by design",
+       "Escalation should never be automatic"
+      ],
+      "a": 0,
+      "e": "Explicit criteria with examples are more dependable than self-rated confidence."
+     }
+    ]
+   },
+   {
+    "id": "p5c",
+    "t": "Error propagation across agents",
+    "h": 2,
+    "dom": [
+     "d5",
+     "d2"
+    ],
+    "d": "Simulate a subagent timeout and confirm the coordinator receives structured context: failure type, attempted query, partial results and alternatives. Learn the two anti-patterns, hiding errors as empty successes and aborting the whole workflow on one failure. Annotate the final output with coverage gaps.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "How we built our multi-agent research system",
+      "u": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "k": "eng",
+      "n": "Closest real-world match to the multi-agent scenario."
+     }
+    ],
+    "qz": [
+     {
+      "q": "A search subagent times out. What should it return to the coordinator?",
+      "o": [
+       "Structured context: failure type, what it attempted, partial results and possible alternatives",
+       "A generic “search unavailable” status",
+       "An empty result marked as success",
+       "An exception that terminates the whole workflow"
+      ],
+      "a": 0,
+      "e": "The coordinator needs enough to retry, change approach or proceed with partial results."
+     },
+     {
+      "q": "An outage left one subtopic without sources. How should the final report handle it?",
+      "o": [
+       "Annotate which findings are well supported and which areas have gaps",
+       "Hide the gap",
+       "Fill it silently from the model’s memory",
+       "Drop the subtopic"
+      ],
+      "a": 0,
+      "e": "Honest coverage annotations let readers judge the report."
+     },
+     {
+      "q": "A subagent hits a transient error it could fix with a retry. What is the best behavior?",
+      "o": [
+       "Recover locally, and pass up only errors it cannot resolve, with context",
+       "Propagate every error immediately",
+       "Ignore it",
+       "Terminate the workflow"
+      ],
+      "a": 0,
+      "e": "Local recovery keeps the coordinator focused on decisions that need it."
+     }
+    ]
+   },
+   {
+    "id": "p5d",
+    "t": "Large codebase exploration and crash recovery",
+    "h": 2,
+    "dom": [
+     "d5",
+     "d3"
+    ],
+    "d": "Explore a real repository with an agent. Watch for context degradation (inconsistent answers, references to “typical patterns” instead of specific classes found earlier). Use scratchpad files for key findings, subagents for specific questions, summaries between phases and /compact when discovery fills the context. Design crash recovery where each agent saves state and the coordinator loads a manifest on resume.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Effective context engineering for AI agents",
+      "u": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+      "k": "eng",
+      "n": "Compaction, note-taking and subagents for long tasks."
+     },
+     {
+      "l": "Subagents reference",
+      "u": "https://code.claude.com/docs/en/sub-agents",
+      "k": "docs",
+      "n": "Frontmatter, tools and separate contexts."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Late in a long exploration, the agent talks about “typical patterns” rather than specific classes it found earlier. What does this suggest, and what helps?",
+      "o": [
+       "Context degradation. Keep key findings in scratchpad files and delegate focused questions to subagents",
+       "A network problem, so retry",
+       "A model downgrade, so switch models",
+       "Nothing, since this is normal"
+      ],
+      "a": 0,
+      "e": "Persisting findings outside the context counters degradation."
+     },
+     {
+      "q": "A multi-agent run might crash partway and must resume. Which design fits?",
+      "o": [
+       "Each agent saves its state to a known location, and the coordinator loads a manifest on resume",
+       "Rerun everything from scratch",
+       "Keep all state in memory",
+       "Hope the model remembers"
+      ],
+      "a": 0,
+      "e": "Structured state persistence makes recovery deterministic."
+     },
+     {
+      "q": "What is a sound way to build understanding of a large codebase?",
+      "o": [
+       "Start with Grep to find entry points, then Read to follow imports and trace flows",
+       "Read every file up front",
+       "Glob everything and summarize",
+       "Write tests first"
+      ],
+      "a": 0,
+      "e": "Incremental, targeted exploration conserves context."
+     }
+    ]
+   },
+   {
+    "id": "p5e",
+    "t": "Human review and confidence calibration",
+    "h": 1.5,
+    "dom": [
+     "d5",
+     "d4"
+    ],
+    "d": "Learn why overall accuracy (say 97%) can hide poor performance on specific document types or fields. Practice stratified random sampling of high-confidence extractions, field-level confidence scores calibrated on labeled validation sets and routing low-confidence or contradictory items to people.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Extraction accuracy is 97% overall. Before cutting human review, what should you check?",
+      "o": [
+       "Accuracy by document type and by field",
+       "Total throughput",
+       "Average latency",
+       "Nothing, since 97% is high"
+      ],
+      "a": 0,
+      "e": "A good average can hide a weak segment."
+     },
+     {
+      "q": "How do you detect new error patterns in extractions the model is confident about?",
+      "o": [
+       "Stratified random sampling of high-confidence outputs",
+       "Trust them and sample only failures",
+       "Raise the confidence threshold",
+       "Ignore them"
+      ],
+      "a": 0,
+      "e": "Sampling the confident ones is how you find confident mistakes."
+     },
+     {
+      "q": "You want to route extractions to humans by model confidence. What must you do first?",
+      "o": [
+       "Calibrate thresholds against a labeled validation set",
+       "Use the raw scores as they are",
+       "Average the scores",
+       "Use sentiment instead"
+      ],
+      "a": 0,
+      "e": "Raw confidence is not automatically meaningful, so calibrate it."
+     }
+    ]
+   },
+   {
+    "id": "p5f",
+    "t": "Provenance and conflicting sources",
+    "h": 1.5,
+    "dom": [
+     "d5",
+     "d1"
+    ],
+    "d": "Make subagents return structured claim-source mappings (claim, evidence, source, date) and make the synthesis step preserve them. When credible sources conflict, keep both values with attribution rather than choosing. Require dates so time differences are not mistaken for contradictions, and separate well-established findings from contested ones.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "How we built our multi-agent research system",
+      "u": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "k": "eng",
+      "n": "Closest real-world match to the multi-agent scenario."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Two credible sources give different statistics for the same measure. What is the best synthesis?",
+      "o": [
+       "Keep both values with their sources and note the conflict",
+       "Pick the higher number",
+       "Average them",
+       "Drop both"
+      ],
+      "a": 0,
+      "e": "Choosing arbitrarily hides uncertainty from the reader."
+     },
+     {
+      "q": "Summarization steps lose track of which source supported which claim. What is the fix?",
+      "o": [
+       "Require structured claim-source mappings that downstream agents must preserve and merge",
+       "Ask the model to be careful with citations",
+       "Write longer summaries",
+       "Remove the sources"
+      ],
+      "a": 0,
+      "e": "Structure survives compression better than instructions do."
+     },
+     {
+      "q": "Two statistics differ because they were collected in different years. What helps most?",
+      "o": [
+       "Requiring publication or collection dates in structured outputs",
+       "Collecting more sources",
+       "Shorter reports",
+       "Retrying the search"
+      ],
+      "a": 0,
+      "e": "Dates prevent time differences from reading as contradictions."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "p6",
+  "title": "Exam readiness",
+  "sub": "Practice under exam conditions",
+  "desc": "The exam is 60 questions in 120 minutes across four scenario blocks, and 720 out of 1000 to pass. Pass reports say practice felt easier than the real thing, so aim well above passing on questions you have not seen and do not trust a question pool you have memorized.",
+  "items": [
+   {
+    "id": "p6a",
+    "t": "Scenario drills for all six scenarios",
+    "h": 3,
+    "dom": [
+     "d1",
+     "d2",
+     "d3",
+     "d4",
+     "d5"
+    ],
+    "d": "For each of the six scenarios, write the top failure modes, the task statements that apply and the proportionate fix for each. Rehearse the guide’s reasoning: find the root cause, pick the cheapest fix that addresses it, enforce high-stakes rules in code, use independent reviewers and give agents only the tools they need.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "Breaking down the five domains",
+      "u": "https://ogkranthi.github.io/claude-certified-architect-domains.html",
+      "k": "comm",
+      "n": "Domain-by-domain summary with the six scenarios mapped to domains."
+     },
+     {
+      "l": "Pass report: 865, four weeks part-time",
+      "u": "https://harisankarsivankutty.substack.com/p/how-i-passed-claude-certified-architect",
+      "k": "rep",
+      "n": "Weekly plan and where the writer lost marks."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Which scenario most directly tests schema design, validation-retry and batch processing?",
+      "o": [
+       "Structured Data Extraction",
+       "Customer Support Resolution Agent",
+       "Developer Productivity with Claude",
+       "Multi-Agent Research System"
+      ],
+      "a": 0,
+      "e": "That scenario centers on schemas, nullable fields, validation and batch strategy."
+     },
+     {
+      "q": "Which scenario most directly tests coordinator and subagent design, provenance and error propagation?",
+      "o": [
+       "Multi-Agent Research System",
+       "Code Generation with Claude Code",
+       "Claude Code for Continuous Integration",
+       "Structured Data Extraction"
+      ],
+      "a": 0,
+      "e": "A coordinator delegating to search, analysis, synthesis and report subagents is that scenario."
+     },
+     {
+      "q": "Which pair of domains does the CI scenario name as primary?",
+      "o": [
+       "Claude Code configuration, and prompt engineering with structured output",
+       "Tool design and MCP, and context management",
+       "Agentic architecture only",
+       "Context management only"
+      ],
+      "a": 0,
+      "e": "CI scenarios combine headless Claude Code with prompts that minimize false positives and structured findings."
+     }
+    ]
+   },
+   {
+    "id": "p6b",
+    "t": "Full-length practice exam 1",
+    "h": 3,
+    "dom": [],
+    "d": "Take a full 60-question practice exam in one sitting: 120 minutes, no notes, one window. Then spend about an hour reviewing every question, including those you got right by luck. Map each miss to a task statement.",
+    "tips": [
+     "One passer flagged seven of his first ten questions, felt rattled, and still finished with 18 minutes left. Flag and move, but expect to feel behind early."
+    ],
+    "res": [
+     {
+      "l": "CCAR-F study guide and practice exams",
+      "u": "https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",
+      "k": "prac",
+      "n": "Independent practice material. Not official."
+     },
+     {
+      "l": "Exam loop practice tests",
+      "u": "https://www.udemy.com/course/cca-f-claude-certified-architect-foundations-exam-loop/",
+      "k": "prac",
+      "n": "Independent, scenario-style practice."
+     },
+     {
+      "l": "Community study guide and mock exams",
+      "u": "https://claudecertificationguide.com/",
+      "k": "prac",
+      "n": "Free timed mocks. Not official."
+     },
+     {
+      "l": "Free 20-question CCAR-F sampler",
+      "u": "https://portal.tutorialsdojo.com/product/free-claude-certified-architect-foundations-cca-f-practice-exams-sampler/",
+      "k": "prac",
+      "n": "Independent, not official."
+     },
+     {
+      "l": "Pass report: 738, ten days of prep",
+      "u": "https://verygood.ventures/blog/passing-the-claude-certified-architect-exam/",
+      "k": "rep",
+      "n": "Honest account of how practice scores overpredicted the real exam."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You are 40 minutes in, and you have flagged 12 questions. What is the best move?",
+      "o": [
+       "Keep a steady pace, answering and flagging, and use the final time for a second pass",
+       "Stop and re-read all 12 now",
+       "Skip the remaining scenarios",
+       "Leave flagged ones blank"
+      ],
+      "a": 0,
+      "e": "Unanswered questions count as incorrect and there is no guessing penalty, so record an answer and return if time allows."
+     },
+     {
+      "q": "Roughly how much time do you have per question?",
+      "o": [
+       "A little under two minutes",
+       "About five minutes",
+       "Thirty seconds",
+       "Ten minutes"
+      ],
+      "a": 0,
+      "e": "Sixty questions in 120 minutes leaves under two minutes each, and the scenarios are dense."
+     },
+     {
+      "q": "Your practice score is high, but you have seen these questions before. What does it tell you?",
+      "o": [
+       "Less than you think, since part of it is recall of the pool",
+       "You are certainly ready",
+       "The real exam repeats these questions",
+       "Nothing at all"
+      ],
+      "a": 0,
+      "e": "Pass reports say the real exam shared no questions with the practice exam."
+     }
+    ]
+   },
+   {
+    "id": "p6c",
+    "t": "Fix gaps by task statement",
+    "h": 2.5,
+    "dom": [],
+    "d": "Group your wrong answers by task statement, not just by domain. Go back to the matching phase for the weakest ones. For each miss, write your own question where every wrong option is something that could work but is a worse design.",
+    "tips": [],
+    "res": [
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "What the 30 task statements are",
+      "u": "https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",
+      "k": "comm",
+      "n": "A task-statement-first study method."
+     },
+     {
+      "l": "Breaking down the five domains",
+      "u": "https://ogkranthi.github.io/claude-certified-architect-domains.html",
+      "k": "comm",
+      "n": "Domain-by-domain summary with the six scenarios mapped to domains."
+     }
+    ],
+    "qz": [
+     {
+      "q": "You missed a question about validation-retry for extraction. Which domain is it?",
+      "o": [
+       "Prompt engineering and structured output",
+       "Agentic architecture",
+       "Claude Code configuration",
+       "Tool design and MCP"
+      ],
+      "a": 0,
+      "e": "Validation and retry loops are in Domain 4."
+     },
+     {
+      "q": "You missed a question about a persistent case-facts block. Which domain is it?",
+      "o": [
+       "Context management and reliability",
+       "Tool design and MCP",
+       "Prompt engineering",
+       "Claude Code configuration"
+      ],
+      "a": 0,
+      "e": "Preserving critical facts across long interactions is Domain 5."
+     },
+     {
+      "q": "You missed a question about path-scoped rules and skill frontmatter. Which domain is it?",
+      "o": [
+       "Claude Code configuration and workflows",
+       "Agentic architecture",
+       "Context management",
+       "Tool design"
+      ],
+      "a": 0,
+      "e": "Rules, skills, commands, plan mode and CI usage sit in Domain 3."
+     }
+    ]
+   },
+   {
+    "id": "p6d",
+    "t": "Full-length practice exam 2 and readiness check",
+    "h": 3,
+    "dom": [],
+    "d": "Repeat under the same conditions with questions you have not seen. Several passers recommend scoring around 90% before booking, because real questions felt harder. If you are well below that, return to the weakest task statements instead of booking.",
+    "tips": [],
+    "res": [
+     {
+      "l": "CCAR-F study guide and practice exams",
+      "u": "https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",
+      "k": "prac",
+      "n": "Independent practice material. Not official."
+     },
+     {
+      "l": "Exam loop practice tests",
+      "u": "https://www.udemy.com/course/cca-f-claude-certified-architect-foundations-exam-loop/",
+      "k": "prac",
+      "n": "Independent, scenario-style practice."
+     },
+     {
+      "l": "Community study guide and mock exams",
+      "u": "https://claudecertificationguide.com/",
+      "k": "prac",
+      "n": "Free timed mocks. Not official."
+     },
+     {
+      "l": "Pass report: 908, three to four weeks",
+      "u": "https://www.cloudlife.io/resources/how-i-passed-the-claude-certified-architect-exam",
+      "k": "rep",
+      "n": "Domain breakdown and exam-day notes."
+     }
+    ],
+    "qz": [
+     {
+      "q": "Does a scaled score of 720 mean you answered 72% of the questions correctly?",
+      "o": [
+       "Not necessarily, because the conversion from correct answers to the scaled score is not published",
+       "Yes, exactly",
+       "Only on scenario questions",
+       "Only on a retake"
+      ],
+      "a": 0,
+      "e": "The score is scaled and equated across exam forms, so do not translate it into a raw percentage."
+     },
+     {
+      "q": "What does the score report give you?",
+      "o": [
+       "Pass or fail, a scaled score and percent correct by domain",
+       "Only pass or fail",
+       "Your exact answers",
+       "Nothing until you retake"
+      ],
+      "a": 0,
+      "e": "The domain percentages help you plan a retake, but they do not decide pass or fail."
+     },
+     {
+      "q": "You scored 80% on practice questions you saw last week. What should you do before booking?",
+      "o": [
+       "Test with unseen questions and review your weakest task statements",
+       "Book immediately",
+       "Retake the same set until you reach 100%",
+       "Skip the weak domains"
+      ],
+      "a": 0,
+      "e": "Familiar questions overstate readiness."
+     }
+    ]
+   },
+   {
+    "id": "p6e",
+    "t": "Book and sit the exam",
+    "h": 0,
+    "dom": [],
+    "d": "From your certification page, register and continue to Pearson to choose online proctoring or a test center and pay. Your ID name must match your registration exactly. Online, expect a camera, microphone and screen recording, a clear desk and no second monitor. Online appointments can be canceled or rescheduled up to an hour before, and test center ones up to 48 hours before. You will be asked to accept a confidentiality agreement, so do not share exam questions afterwards.",
+    "tips": [
+     "Passers describe the wait for results as the hardest part. Reports range from a few days to about a week.",
+     "The credential lasts 12 months. Put renewal in your calendar."
+    ],
+    "res": [
+     {
+      "l": "CCAR-F certification page (exam guide, registration)",
+      "u": "https://anthropic.skilljar.com/claude-certified-architect-foundations-certification",
+      "k": "portal",
+      "n": "Sign in with your partner-company email. The authority for rules, fees and the current guide."
+     },
+     {
+      "l": "Pearson VUE: Anthropic exams",
+      "u": "https://www.pearsonvue.com/us/en/anthropic.html",
+      "k": "portal",
+      "n": "Scheduling, online proctoring and exam-day support."
+     },
+     {
+      "l": "Exam guide PDF v1.1, November 2026 (copy hosted on a CDN)",
+      "u": "https://cc.sj-cdn.net/instructor/6nizmqk8tpzpfjvt6qmmav7rh/public/1794946250/Claude_Certified_Architect_-_Foundations_Exam_Guide.pdf",
+      "k": "guide",
+      "n": "Task statements, scenarios, exercises, sample questions and the in-scope and out-of-scope lists. Compare with the copy in your portal."
+     },
+     {
+      "l": "Pass report: July 2026 sitting",
+      "u": "https://szymonpaluch.com/blog/posts/claude-certified-architect-exam",
+      "k": "rep",
+      "n": "Notes on proctoring and question style."
+     }
+    ],
+    "qz": [
+     {
+      "q": "What must match exactly when you check in?",
+      "o": [
+       "The name on your government ID and the name on your registration",
+       "Your email domain and your employer’s name",
+       "Your Credly username",
+       "Your Skilljar login"
+      ],
+      "a": 0,
+      "e": "A mismatch can stop you from testing, so fix the name in your exam profile before scheduling."
+     },
+     {
+      "q": "You need to move an online-proctored exam. What is the latest you can do so without losing the fee?",
+      "o": [
+       "Up to one hour before the appointment",
+       "Up to 30 days before",
+       "Any time on exam day",
+       "You cannot reschedule"
+      ],
+      "a": 0,
+      "e": "Test center appointments need 48 hours, and later changes forfeit the fee."
+     },
+     {
+      "q": "Are you allowed to share the questions you saw after the exam?",
+      "o": [
+       "No, because you accept a confidentiality agreement and sharing can revoke your credential",
+       "Yes, as long as you leave out the answers",
+       "Yes, after a month",
+       "Yes, in private groups"
+      ],
+      "a": 0,
+      "e": "The agreement covers questions, options and scenarios."
+     }
+    ]
+   }
+  ]
+ }
+];
 
-  var KEY="ccarf-roadmap-v1", HKEY="ccarf-hpw-v1", QKEY="ccarf-quiz-v1";
+  var KEY="ccarf-roadmap-v2", HKEY="ccarf-hpw-v2", QKEY="ccarf-quiz-v2";
   var LABEL={todo:"Not started",doing:"In progress",done:"Done"};
-  var state={}, qstate={}, hpw=4;
+  var state={}, qstate={}, hpw=6;
   try{
     var s=localStorage.getItem(KEY); if(s){var o=JSON.parse(s); if(o&&typeof o==="object") state=o;}
     var h=localStorage.getItem(HKEY); if(h&&Number(h)>0) hpw=Number(h);
@@ -553,7 +2992,8 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
   function st(id){ return state[id]||"todo"; }
 
   var ITEM={}, PH={};
-  PHASES.forEach(function(p){ PH[p.id]=p; p.items.forEach(function(it){ it.phase=p; ITEM[it.id]=it; }); });
+  var TOTAL=0;
+  PHASES.forEach(function(p){ PH[p.id]=p; p.h0=TOTAL; p.items.forEach(function(it){ it.phase=p; ITEM[it.id]=it; TOTAL+=it.h; }); p.h1=TOTAL; });
 
   function icon(s){
     if(s==="done") return '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="c-fill" cx="11" cy="11" r="9.5"/><path class="c-tick" d="M6.5 11.5l3 3 6-6.5" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -561,6 +3001,7 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
     return '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="c-ring" cx="11" cy="11" r="8.5" fill="none" stroke-width="2"/></svg>';
   }
   function fmtH(n){ return (Math.round(n*10)/10).toString(); }
+  function weeksLabel(p){ var a=Math.floor(p.h0/hpw)+1, b=Math.max(a,Math.ceil(p.h1/hpw)); return a===b ? "Week "+a : "Weeks "+a+" to "+b; }
   function mk(tag,cls){ var e=document.createElement(tag); if(cls) e.className=cls; return e; }
   function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 
@@ -576,10 +3017,10 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
     pb.innerHTML='<div><h2></h2><div class="sub"></div></div><div class="pbar"><i></i></div><div class="row"><span class="cnt"></span><span class="wk"></span></div>';
     pb.querySelector("h2").textContent=p.title;
     pb.querySelector(".sub").textContent=p.sub;
-    pb.querySelector(".wk").textContent=p.weeks+", about "+fmtH(total)+" h";
+    pb.querySelector(".wk").textContent=weeksLabel(p)+", about "+fmtH(total)+" h";
     head.appendChild(pb);
     sec.appendChild(head);
-    prefs[p.id]={btn:pb,bar:pb.querySelector(".pbar>i"),cnt:pb.querySelector(".cnt")};
+    prefs[p.id]={btn:pb,bar:pb.querySelector(".pbar>i"),cnt:pb.querySelector(".cnt"),wk:pb.querySelector(".wk")};
     pb.addEventListener("click",function(){ openPanel(p.id,pb); });
 
     var br=mk("div","branches");
@@ -623,8 +3064,10 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
       pr.btn.dataset.status = d===p.items.length ? "done" : (active>0 ? "doing" : "todo");
       pr.bar.style.width=(d/p.items.length*100)+"%";
       pr.cnt.textContent=d+" of "+p.items.length+" done";
+      pr.wk.textContent=weeksLabel(p)+", about "+fmtH(p.h1-p.h0)+" h";
       pr.btn.setAttribute("aria-label", p.title+", "+d+" of "+p.items.length+" steps done");
     });
+    document.getElementById("est").textContent="The full plan is about "+fmtH(TOTAL)+" hours of doing, not just watching, which is roughly "+Math.ceil(TOTAL/hpw)+" weeks at "+hpw+" hours a week. People who already build agents for work reported passing after 3 to 4 weeks of part-time study, so mark steps you can already do as done.";
     sSteps.textContent=done+" of "+steps;
     sLeft.textContent=fmtH(rem)+" h";
     var pct=Math.round(done/steps*100);
@@ -643,7 +3086,7 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
   var hpwSel=document.getElementById("hpw");
   hpwSel.value=String(hpw);
   if(hpwSel.value!==String(hpw)){ var op=document.createElement("option"); op.value=String(hpw); op.textContent=hpw+" hours"; hpwSel.appendChild(op); hpwSel.value=String(hpw); }
-  hpwSel.addEventListener("change",function(){ hpw=Number(hpwSel.value)||4; save(); update(); });
+  hpwSel.addEventListener("change",function(){ hpw=Number(hpwSel.value)||6; save(); update(); });
 
   var resetBtn=document.getElementById("reset"), resetT=null;
   resetBtn.addEventListener("click",function(){
@@ -717,7 +3160,7 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
 
     function intro(){
       var best=qstate[it.id];
-      host.innerHTML='<p class="qz-intro">'+qs.length+' short scenario questions. They are original practice questions, not from the real exam.'+(best?' Your best score: '+best.s+' of '+best.t+'.':'')+'</p><div class="qz-actions"><button type="button" class="btn" id="qzStart">'+(best?'Retake quiz':'Start quiz')+'</button></div>';
+      host.innerHTML='<p class="qz-intro">'+qs.length+' short practice questions. They are original and easier than the real exam, which often offers several workable answers.'+(best?' Your best score: '+best.s+' of '+best.t+'.':'')+'</p><div class="qz-actions"><button type="button" class="btn" id="qzStart">'+(best?'Retake quiz':'Start quiz')+'</button></div>';
       host.querySelector("#qzStart").addEventListener("click",function(){ i=0; score=0; question(); });
     }
 
@@ -783,7 +3226,7 @@ footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
 
   function renderPhase(p){
     var total=p.items.reduce(function(a,i){return a+i.h;},0);
-    var html='<h2 id="pTitle">'+esc(p.title)+'</h2><div class="p-meta"><span>'+esc(p.weeks)+'</span><span>About '+fmtH(total)+' h</span></div><p>'+esc(p.desc)+'</p><h3>Steps in this phase</h3><ul class="steps">';
+    var html='<h2 id="pTitle">'+esc(p.title)+'</h2><div class="p-meta"><span>'+esc(weeksLabel(p))+'</span><span>About '+fmtH(total)+' h</span></div><p>'+esc(p.desc)+'</p><h3>Steps in this phase</h3><ul class="steps">';
     p.items.forEach(function(it){
       var qr=qstate[it.id];
       html+='<li><button type="button" data-id="'+it.id+'" data-status="'+st(it.id)+'"><span>'+esc(it.t)+'</span><small>'+LABEL[st(it.id)]+(qr?", quiz "+qr.s+"/"+qr.t:"")+'</small></button></li>';
