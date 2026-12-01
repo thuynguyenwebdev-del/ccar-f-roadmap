@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CCAR-F study roadmap</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#F4F6F9; --surface:#FFFFFF; --ink:#16213A; --muted:#556079; --line:#B4BDCD; --border:#C7CEDB;
+  --phase-bg:#16213A; --phase-fg:#FFFFFF; --phase-sub:#C3CCE0; --phase-track:rgba(255,255,255,.22); --phase-fill:#FFFFFF;
+  --phase-done-bg:#14785A; --phase-done-fg:#FFFFFF;
+  --doing:#8A5200; --doing-bg:#FFF3DC; --doing-bd:#E0A13A;
+  --done:#10684E; --done-bg:#E3F5ED; --done-bd:#4AAE8B;
+  --bad:#A8231B; --bad-bg:#FDECEA; --bad-bd:#E08A83;
+  --accent:#2748C9; --focus:#2748C9; --btn-fg:#FFFFFF; --chip:#E7EBF3; --shadow:0 12px 40px rgba(22,33,58,.18);
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme: dark;
+    --bg:#0E1424; --surface:#172036; --ink:#E9EEFA; --muted:#9BA7C0; --line:#3B465F; --border:#34405A;
+    --phase-bg:#E6ECFB; --phase-fg:#0E1424; --phase-sub:#3C4863; --phase-track:rgba(14,20,36,.2); --phase-fill:#0E1424;
+    --phase-done-bg:#5FD3A6; --phase-done-fg:#08241A;
+    --doing:#F6BC5C; --doing-bg:#33270F; --doing-bd:#A97420;
+    --done:#6EDDB1; --done-bg:#10321F; --done-bd:#2B8A68;
+    --bad:#FFA39B; --bad-bg:#3A1714; --bad-bd:#9C4740;
+    --accent:#8CA6FF; --focus:#8CA6FF; --btn-fg:#0E1424; --chip:#222D47; --shadow:0 12px 40px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#0E1424; --surface:#172036; --ink:#E9EEFA; --muted:#9BA7C0; --line:#3B465F; --border:#34405A;
+  --phase-bg:#E6ECFB; --phase-fg:#0E1424; --phase-sub:#3C4863; --phase-track:rgba(14,20,36,.2); --phase-fill:#0E1424;
+  --phase-done-bg:#5FD3A6; --phase-done-fg:#08241A;
+  --doing:#F6BC5C; --doing-bg:#33270F; --doing-bd:#A97420;
+  --done:#6EDDB1; --done-bg:#10321F; --done-bd:#2B8A68;
+  --bad:#FFA39B; --bad-bg:#3A1714; --bad-bd:#9C4740;
+  --accent:#8CA6FF; --focus:#8CA6FF; --btn-fg:#0E1424; --chip:#222D47; --shadow:0 12px 40px rgba(0,0,0,.5);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);}
+*,*::before,*::after{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+h1,h2,h3{font-family:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;margin:0;line-height:1.15;}
+button{font:inherit;color:inherit;}
+.wrap{max-width:1040px;margin:0 auto;padding:36px 20px 64px;}
+
+/* header */
+.top h1{font-size:clamp(28px,4.4vw,44px);font-weight:700;letter-spacing:-.02em;max-width:18ch;}
+.lede{margin:12px 0 0;color:var(--muted);max-width:62ch;}
+.stats{margin-top:26px;background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:18px;display:grid;gap:16px;}
+.bar{height:10px;border-radius:99px;background:var(--chip);overflow:hidden;}
+.bar>i{display:block;height:100%;width:0;background:var(--done-bd);border-radius:99px;transition:width .3s ease;}
+.statline{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;}
+.statline b{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:22px;font-weight:700;}
+.statline span{color:var(--muted);}
+.controls{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;}
+.pace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.pace select{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:6px 10px;}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;color:var(--muted);font-size:14px;}
+.legend span{display:inline-flex;align-items:center;gap:6px;}
+.link-btn{background:none;border:1.5px solid var(--border);border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted);}
+.link-btn:hover{border-color:var(--accent);color:var(--ink);}
+.weights{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px;}
+.weights span{background:var(--chip);border-radius:99px;padding:4px 12px;font-size:14px;}
+.weights b{font-weight:600;}
+
+/* tree */
+.tree{position:relative;margin-top:44px;}
+.tree::before{content:"";position:absolute;left:50%;top:0;bottom:30px;width:3px;transform:translateX(-50%);background:var(--line);border-radius:3px;}
+.phase{position:relative;margin-bottom:46px;}
+.phase-head{position:relative;display:flex;justify-content:center;z-index:1;}
+.phase-head .conn{display:none;}
+.node{width:100%;text-align:left;cursor:pointer;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start;transition:border-color .15s,background .15s,box-shadow .15s;}
+.node:hover{border-color:var(--accent);}
+.node:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.phase-node{width:min(440px,100%);flex-direction:column;gap:10px;background:var(--phase-bg);color:var(--phase-fg);border-color:var(--phase-bg);border-radius:14px;padding:16px 18px;}
+.phase-node:hover{border-color:var(--phase-bg);box-shadow:0 0 0 3px var(--accent);}
+.phase-node h2{font-size:21px;font-weight:700;letter-spacing:-.01em;}
+.phase-node .sub{color:var(--phase-sub);font-size:14px;margin-top:2px;}
+.phase-node .row{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--phase-sub);}
+.phase-node .pbar{height:6px;border-radius:99px;background:var(--phase-track);overflow:hidden;}
+.phase-node .pbar>i{display:block;height:100%;width:0;background:var(--phase-fill);border-radius:99px;transition:width .3s ease;}
+.phase-node[data-status="doing"]{box-shadow:0 0 0 3px var(--doing-bd);}
+.phase-node[data-status="done"]{background:var(--phase-done-bg);color:var(--phase-done-fg);border-color:var(--phase-done-bg);}
+.phase-node[data-status="done"] .sub,.phase-node[data-status="done"] .row{color:var(--phase-done-fg);opacity:.85;}
+.phase-node[data-status="done"] .pbar{background:rgba(255,255,255,.3);}
+.phase-node[data-status="done"] .pbar>i{background:var(--phase-done-fg);}
+
+.branches{display:grid;grid-template-columns:1fr 1fr;column-gap:76px;row-gap:14px;margin-top:22px;}
+.branch{position:relative;display:flex;}
+.branch .conn{position:absolute;top:50%;width:38px;height:2px;background:var(--line);}
+.branch.l .conn{right:-38px;}
+.branch.r .conn{left:-38px;}
+.topic{align-items:center;}
+.topic .ico{flex:none;width:22px;height:22px;display:grid;place-items:center;}
+.topic .t{display:block;font-weight:600;line-height:1.3;}
+.topic .m{display:block;font-size:13.5px;color:var(--muted);margin-top:2px;}
+.topic .m em{font-style:normal;font-weight:600;}
+.topic .qb{color:var(--accent);font-weight:600;}
+.topic[data-status="doing"]{background:var(--doing-bg);border-color:var(--doing-bd);}
+.topic[data-status="doing"] .m em{color:var(--doing);}
+.topic[data-status="done"]{background:var(--done-bg);border-color:var(--done-bd);}
+.topic[data-status="done"] .m em{color:var(--done);}
+.ico svg{display:block;}
+.c-ring{stroke:var(--muted);}
+.topic[data-status="doing"] .c-ring{stroke:var(--doing);}
+.topic[data-status="doing"] .c-fill{fill:var(--doing);}
+.topic[data-status="done"] .c-ring{stroke:var(--done);}
+.topic[data-status="done"] .c-fill{fill:var(--done);}
+.topic[data-status="done"] .c-tick{stroke:var(--done-bg);}
+
+/* panel */
+#scrim{position:fixed;inset:0;background:rgba(10,15,30,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;}
+#scrim.open{opacity:1;pointer-events:auto;}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--surface);border-left:1.5px solid var(--border);box-shadow:var(--shadow);z-index:30;transform:translateX(105%);transition:transform .22s ease;overflow-y:auto;padding:calc(22px + env(safe-area-inset-top,0px)) 22px calc(28px + env(safe-area-inset-bottom,0px));visibility:hidden;}
+#panel.open{transform:none;visibility:visible;}
+.p-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:14px;width:36px;height:36px;border-radius:99px;border:1.5px solid var(--border);background:var(--bg);cursor:pointer;display:grid;place-items:center;}
+.p-close:hover{border-color:var(--accent);}
+#panel h2{font-size:24px;font-weight:700;letter-spacing:-.01em;padding-right:44px;}
+.p-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;}
+.p-meta span{background:var(--chip);border-radius:99px;padding:3px 11px;font-size:13.5px;}
+#panel p{margin:16px 0 0;max-width:60ch;}
+#panel h3{font-size:16px;font-weight:700;margin-top:24px;}
+#panel ul{margin:8px 0 0;padding-left:20px;}
+#panel li{margin:5px 0;}
+#panel a{color:var(--accent);}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;}
+.seg button{border:1.5px solid var(--border);background:var(--bg);border-radius:10px;padding:10px 6px;cursor:pointer;font-weight:500;font-size:14.5px;}
+.seg button:hover{border-color:var(--accent);}
+.seg button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.seg button[aria-checked="true"][data-val="todo"]{background:var(--chip);border-color:var(--muted);}
+.seg button[aria-checked="true"][data-val="doing"]{background:var(--doing-bg);border-color:var(--doing-bd);color:var(--doing);}
+.seg button[aria-checked="true"][data-val="done"]{background:var(--done-bg);border-color:var(--done-bd);color:var(--done);}
+.steps{list-style:none;padding:0!important;margin:10px 0 0;display:grid;gap:8px;}
+.steps button{width:100%;text-align:left;border:1.5px solid var(--border);background:var(--bg);border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;justify-content:space-between;gap:10px;align-items:center;}
+.steps button:hover{border-color:var(--accent);}
+.steps button:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.steps small{color:var(--muted);white-space:nowrap;}
+.steps button[data-status="doing"]{background:var(--doing-bg);border-color:var(--doing-bd);}
+.steps button[data-status="done"]{background:var(--done-bg);border-color:var(--done-bd);}
+
+/* resources */
+.res{list-style:none;padding:0!important;margin:10px 0 0;display:grid;gap:8px;}
+.res li{margin:0!important;}
+#panel .res a{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;text-decoration:none;border:1.5px solid var(--border);border-radius:10px;padding:10px 12px;color:var(--ink);background:var(--bg);}
+#panel .res a:hover{border-color:var(--accent);}
+#panel .res a:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.res .rl{font-weight:600;line-height:1.3;}
+.res .rn{display:block;font-size:13.5px;color:var(--muted);font-weight:400;margin-top:2px;}
+.res .rk{flex:none;font-size:12.5px;background:var(--chip);border-radius:99px;padding:2px 9px;color:var(--muted);white-space:nowrap;}
+.res-note{font-size:13.5px;color:var(--muted);}
+
+/* quiz */
+.qz{margin-top:10px;border:1.5px solid var(--border);border-radius:12px;padding:14px;background:var(--bg);}
+#panel .qz p{margin:0;max-width:none;}
+#panel .qz .qz-intro{color:var(--muted);}
+#panel .qz .qz-q{font-weight:600;margin:6px 0 12px;}
+.qz-head{font-size:13.5px;color:var(--muted);}
+.qz-opts{display:grid;gap:8px;}
+.qz-opt{text-align:left;border:1.5px solid var(--border);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;line-height:1.4;}
+.qz-opt:hover:not(:disabled){border-color:var(--accent);}
+.qz-opt:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.qz-opt:disabled{cursor:default;}
+.qz-opt.ok{background:var(--done-bg);border-color:var(--done-bd);}
+.qz-opt.no{background:var(--bad-bg);border-color:var(--bad-bd);}
+.qz-opt.dim{opacity:.65;}
+.qz-fb{margin-top:12px;font-size:15px;}
+.qz-fb b.ok{color:var(--done);}
+.qz-fb b.no{color:var(--bad);}
+.qz-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;}
+.btn{border:1.5px solid var(--accent);background:var(--accent);color:var(--btn-fg);border-radius:10px;padding:9px 16px;font-weight:600;cursor:pointer;}
+.btn:focus-visible{outline:3px solid var(--focus);outline-offset:2px;}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--border);}
+.btn.alt:hover{border-color:var(--accent);}
+.qz-score{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:28px;font-weight:700;margin:2px 0 4px;}
+
+footer{margin-top:10px;color:var(--muted);font-size:14px;max-width:72ch;}
+
+/* mobile */
+@media (max-width:760px){
+  .wrap{padding:26px 16px 56px;}
+  .tree{padding-left:34px;}
+  .tree::before{left:11px;transform:none;}
+  .phase-head{justify-content:flex-start;}
+  .phase-node{width:100%;}
+  .phase-head .conn{display:block;position:absolute;left:-23px;top:50%;width:23px;height:2px;background:var(--line);}
+  .branches{grid-template-columns:1fr;}
+  .branch.l .conn,.branch.r .conn{left:-23px;right:auto;width:23px;}
+  #panel{top:auto;left:0;right:0;width:100%;max-height:88vh;border-left:0;border-top:1.5px solid var(--border);border-radius:18px 18px 0 0;transform:translateY(105%);}
+  #panel.open{transform:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>Your path to Claude Certified Architect</h1>
+    <p class="lede">A study plan for the CCAR-F exam, built for an engineer who uses Claude Code daily and wants to move from using agents to designing them. Select any step to see what to read, take a short quiz, and mark your progress.</p>
+
+    <div class="stats" aria-live="polite">
+      <div class="statline">
+        <div><b id="sSteps">0 of 0</b> <span>steps done</span></div>
+        <div><b id="sLeft">0 h</b> <span>of study left</span></div>
+        <div><b id="sEta">-</b> <span id="sEtaLbl">estimated finish</span></div>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><i id="barFill"></i></div>
+      <div class="controls">
+        <label class="pace">Study time per week
+          <select id="hpw">
+            <option value="3">3 hours</option>
+            <option value="4">4 hours</option>
+            <option value="5">5 hours</option>
+            <option value="8">8 hours</option>
+            <option value="10">10 hours</option>
+            <option value="15">15 hours</option>
+          </select>
+        </label>
+        <div class="legend" aria-label="Legend">
+          <span><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--muted)" stroke-width="2"/></svg>Not started</span>
+          <span><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="var(--doing)" stroke-width="2"/><path d="M11 4.5a6.5 6.5 0 0 1 0 13z" fill="var(--doing)"/></svg>In progress</span>
+          <span><svg width="16" height="16" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="9.5" fill="var(--done)"/><path d="M6.5 11.5l3 3 6-6.5" fill="none" stroke="var(--done-bg)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Done</span>
+        </div>
+        <button class="link-btn" id="reset" type="button">Reset progress</button>
+      </div>
+    </div>
+
+    <div class="weights" aria-label="Exam domain weights">
+      <span><b>27%</b> Agentic architecture</span>
+      <span><b>20%</b> Claude Code</span>
+      <span><b>20%</b> Prompting and structured output</span>
+      <span><b>18%</b> Tool design and MCP</span>
+      <span><b>15%</b> Context and reliability</span>
+    </div>
+  </header>
+
+  <main id="tree" class="tree"></main>
+
+  <footer>
+    Hours and week ranges are rough estimates that assume 4 hours a week, based on what people who passed have reported. Reading lists favor official Anthropic courses and docs, then Anthropic engineering posts, then community guides, which are labeled as such and are not official. The quizzes are original practice questions written for this roadmap, not real exam questions. The official exam guide is the authority on what is tested, and docs pages change, so use the site search if a link has moved. This page is not affiliated with Anthropic. Progress and quiz scores are saved in this browser only.
+  </footer>
+</div>
+
+<div id="scrim"></div>
+<aside id="panel" role="dialog" aria-modal="false" aria-labelledby="pTitle" tabindex="-1">
+  <button class="p-close" id="pClose" type="button" aria-label="Close details">
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div id="pBody"></div>
+</aside>
+
+<script>
+(function(){
+  var DOM = {
+    d1:{n:"Agentic architecture and orchestration",w:27,i:1},
+    d2:{n:"Tool design and MCP integration",w:18,i:2},
+    d3:{n:"Claude Code configuration and workflows",w:20,i:3},
+    d4:{n:"Prompt engineering and structured output",w:20,i:4},
+    d5:{n:"Context management and reliability",w:15,i:5}
+  };
+  var KIND = {course:"Course",docs:"Official docs",eng:"Anthropic engineering",guide:"Exam guide",comm:"Community",prac:"Practice exams",portal:"Exam portal"};
+
+  var SK="https://anthropic.skilljar.com/";
+  var CC="https://code.claude.com/docs/en/";
+  var PL="https://platform.claude.com/docs/en/";
+  var MCP="https://modelcontextprotocol.io/docs/learn/";
+  var ENG="https://www.anthropic.com/engineering/";
+  var PEARSON={l:"Pearson VUE: Anthropic exams",u:"https://www.pearsonvue.com/us/en/anthropic.html",k:"portal"};
+  var FAQ={l:"Partner Academy certification FAQ",u:"https://anthropic-partners.skilljar.com/page/faq-certifications",k:"portal"};
+
+  var PHASES = [
+    {id:"p0",title:"Kickoff",sub:"Access, exam guide and a gap list",weeks:"Week 1",
+     desc:"Get set up and learn exactly what is tested. Your organization is in the Claude Partner Network, so the work here is confirming your own access and reading the exam guide before you study anything else.",
+     items:[
+      {id:"p0a",t:"Confirm your exam access",h:0.5,dom:[],
+       d:"Your organization is a Claude Partner, so you should be eligible. Check that your own account can register for CCAR-F, and ask whether your company covers the fee (it was listed at $125 in recent sources, so confirm the current price). Also create a free Anthropic Academy account, because most courses in this roadmap need one.",
+       tips:["Exam booking runs through Pearson VUE.","Anthropic Academy courses are free and need only an email sign-up.","Results may take a few days to arrive after you sit the exam."],
+       res:[Object.assign({n:"Start here for registration rules and exam access."},FAQ),Object.assign({n:"Where exams are scheduled."},PEARSON),{l:"Partner Academy: all courses",u:"https://anthropic-partners.skilljar.com/page/all-courses",k:"portal",n:"Your partner login may show the courses grouped into learning paths."}],
+       qz:[
+        {q:"Who can currently register for the CCAR-F exam?",o:["Anyone with an Anthropic API key","Employees of organizations in the Claude Partner Network","Only Anthropic employees","Anyone who finished Claude 101"],a:1,e:"Access is currently limited to eligible people at Claude Partner Network organizations, with Anthropic making the final call. Confirm your own account has access."},
+        {q:"Which provider proctors and delivers Anthropic’s certification exams?",o:["Skilljar","Coursera","Pearson VUE","GitHub"],a:2,e:"The exams are proctored and identity-verified through Pearson VUE. Skilljar hosts the free courses, not the exams."},
+        {q:"What result do you need to pass CCAR-F?",o:["A scaled score of 720 on a 100 to 1000 scale","70% of questions correct","A scaled score of 800","Completing all Academy courses"],a:0,e:"The pass mark is a scaled 720 out of 1000. Anthropic does not publish how raw answers convert to the scaled score, so 720 does not map to an exact percentage."}
+       ]},
+      {id:"p0b",t:"Read the official exam guide",h:2,dom:["d1","d2","d3","d4","d5"],
+       d:"Download the guide from the certification portal and read it once end to end. It lists 5 domains, 30 task statements and 6 production scenarios. Four of the six scenarios are drawn at random in each sitting, so you need to know all of them.",
+       tips:["People who passed call it long and repetitive. Summarizing it in a notes tool helps.","Re-read the scenarios again in the last phase."],
+       res:[Object.assign({n:"The official guide is downloadable from the certification page."},FAQ),{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Clear domain-by-domain summary with the six scenarios mapped to domains."},{l:"What the 30 task statements are",u:"https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",k:"comm",n:"How to read task statements and study from them."}],
+       qz:[
+        {q:"How is the CCAR-F blueprint organized?",o:["3 domains and 12 task statements","5 domains and 30 task statements","7 domains and 25 task statements","5 domains and 60 task statements"],a:1,e:"The exam has five weighted domains and 30 task statements, and the 60 scenario-based questions map to them."},
+        {q:"How do the production scenarios appear in your sitting?",o:["All six are shown","You choose which two to answer","Four of the six are drawn at random","Only one is used"],a:2,e:"Four scenarios are drawn from a pool of six, so you cannot skip studying any of them."},
+        {q:"Which domain carries the largest share of the exam?",o:["Tool design and MCP integration","Claude Code configuration","Context management and reliability","Agentic architecture and orchestration"],a:3,e:"Agentic architecture and orchestration is the largest domain at 27%."}
+       ]},
+      {id:"p0c",t:"Rate yourself on each task statement",h:0.5,dom:["d1","d2","d3","d4","d5"],
+       d:"For each of the 30 task statements, write one sentence describing what a correct answer looks like. Mark the ones you cannot write. That list tells you where to spend time in the next phases.",
+       tips:["Expect your gaps in agent design and MCP, and your strengths in Claude Code usage."],
+       res:[{l:"What the 30 task statements are",u:"https://aiskillcerts.com/blog/claude-exam-task-statements-ccar-f-guide",k:"comm",n:"A task-statement-first study method."},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Use it to sanity-check your gap list."}],
+       qz:[
+        {q:"Which two domains together make up 47% of the exam?",o:["Tool design and MCP, and context and reliability","Prompting, and context and reliability","Agentic architecture, and Claude Code configuration","Claude Code configuration, and prompting"],a:2,e:"Agentic architecture (27%) plus Claude Code configuration (20%) equals 47%."},
+        {q:"Which domain is the smallest?",o:["Context management and reliability (15%)","Tool design and MCP (18%)","Prompting and structured output (20%)","Claude Code configuration (20%)"],a:0,e:"Context management and reliability is 15%. It is small, but reliability ideas show up inside every scenario."},
+        {q:"Your self-rating shows a weak spot in a 15% domain and another in the 27% domain. With limited time, what is the most sensible start?",o:["The 27% domain, because it carries more points","The 15% domain, because it is smaller","Neither, until you take a mock exam","Whichever has fewer task statements"],a:0,e:"Weight matters most when time is short. The larger domain is worth more questions, and its topics also feed the other domains."}
+       ]}
+     ]},
+    {id:"p1",title:"Claude Code, beyond prompting",sub:"Configuration and workflows",weeks:"Weeks 2 to 4",
+     desc:"You already use Claude Code every day, so this is the quickest domain to turn into points. The goal is to move from prompting and plan mode to configuring the tool deliberately: memory files, permissions, hooks, skills, subagents and headless runs.",
+     items:[
+      {id:"p1a",t:"Course: Claude Code in Action",h:3,dom:["d3"],
+       d:"Free Anthropic Academy course. The current version covers steering long sessions (plan mode, directed compaction, rewind), writing a lean CLAUDE.md, skills, permission modes, hooks, scheduled and headless runs, GitHub Actions and code review, and verifying unsupervised work. The earlier version was shorter, so check the lesson list.",
+       tips:["Skim what you already do daily and slow down on configuration lessons."],
+       res:[{l:"Claude Code in Action",u:SK+"claude-code-in-action",k:"course",n:"Start here. Closest match to the Claude Code domain."},{l:"Permission modes and plan mode",u:CC+"permission-modes",k:"docs",n:"What each mode allows and when to use plan mode."}],
+       qz:[
+        {q:"You are about to start a multi-file refactor you have not fully scoped. Which Claude Code approach fits best?",o:["Auto-accept edits and iterate","Use plan mode so Claude proposes an approach before it edits","Run it headless in CI","Add a hook that formats files"],a:1,e:"Plan mode analyzes first and proposes a plan before any edits, which suits larger changes spanning several files."},
+        {q:"A long session is cluttered with old tool output and the quality is dropping. What helps most?",o:["Restart and re-explain everything with no summary","Disable CLAUDE.md","Direct a compaction so the summary keeps what matters","Raise the model temperature"],a:2,e:"Directing compaction (telling it what to keep) shrinks the context while preserving the decisions and facts that still matter."},
+        {q:"A run went unattended for hours. How much should you verify the result?",o:["Not at all if there were no errors","Only read the final message","Skip tests because Claude already ran them","In proportion to how little you watched it"],a:3,e:"The less you supervised, the more independent verification you need, such as real test results rather than Claude’s own claim of success."}
+       ]},
+      {id:"p1b",t:"Course: Introduction to Agent Skills",h:2,dom:["d3"],
+       d:"Free Anthropic Academy course on building, configuring and sharing skills, how they differ from CLAUDE.md, hooks and subagents, and how to troubleshoot skills that do not trigger.",tips:[],
+       res:[{l:"Introduction to agent skills",u:SK+"introduction-to-agent-skills",k:"course",n:"Start here."},{l:"Skills reference",u:CC+"skills",k:"docs",n:"Frontmatter fields and how invocation works."}],
+       qz:[
+        {q:"What is a skill in Claude Code?",o:["A compiled plugin binary","A folder with a SKILL.md file of reusable instructions that you or Claude can invoke","A shell script that runs on every tool call","An MCP server"],a:1,e:"A skill is a folder containing SKILL.md (plus optional supporting files). It can be invoked by name or applied automatically when Claude matches the task."},
+        {q:"You have a 40-line deployment checklist that matters only when deploying. Where should it live?",o:["In CLAUDE.md so it is always loaded","In a skill","In settings.json","In a PostToolUse hook"],a:1,e:"Skills load when relevant, which keeps CLAUDE.md lean. CLAUDE.md is for guidance that applies to almost every task."},
+        {q:"A skill never triggers automatically. What should you check first?",o:["The skill’s description, since it tells Claude when the skill applies","The API rate limit","The model temperature","The size of your context window"],a:0,e:"Claude matches tasks to skills using the description, so a vague or mismatched description is the most common cause."}
+       ]},
+      {id:"p1c",t:"Tighten CLAUDE.md and permissions",h:2,dom:["d3"],
+       d:"On a real repo from your ticket work, write a proper CLAUDE.md and set up permissions. Note what changes in Claude’s behavior compared with prompting alone.",
+       tips:["Practice explaining why an instruction belongs in a memory file, a permission rule or a hook."],
+       res:[{l:"Manage Claude’s memory (CLAUDE.md, rules)",u:CC+"memory",k:"docs",n:"How files load and how to write instructions that stick."},{l:"Permissions",u:CC+"permissions",k:"docs",n:"Allow, ask and deny rules."},{l:"Settings and scopes",u:CC+"settings",k:"docs",n:"Which file wins, and which are shared or personal."}],
+       qz:[
+        {q:"Where should instructions the whole team shares live so they can be committed to git?",o:["~/.claude/CLAUDE.md","The CLAUDE.md in the project","settings.local.json","The shell history file"],a:1,e:"A project-level CLAUDE.md is committed and shared. The one in your home directory is personal and applies to all your projects."},
+        {q:"Which statement about CLAUDE.md and permissions is accurate?",o:["CLAUDE.md blocks actions, permissions only suggest","Both are enforced the same way","CLAUDE.md is guidance Claude reads, while permissions and hooks enforce boundaries","Permissions are only read in plan mode"],a:2,e:"CLAUDE.md tells Claude how the project works. Permissions and hooks enforce limits regardless of what Claude decides."},
+        {q:"Where do personal settings you do not want committed go for one project?",o:[".mcp.json",".claude/settings.json","CLAUDE.md","settings.local.json"],a:3,e:"settings.local.json holds your personal overrides for the project and is intended to stay out of git."}
+       ]},
+      {id:"p1d",t:"Add hooks that enforce rules",h:2,dom:["d3","d1"],
+       d:"Use a hook for something that must always happen, such as running tests before a commit or blocking edits to protected files. The exam favors programmatic enforcement over prompt-based instructions when the stakes are high.",
+       tips:["This idea shows up across several domains, not just Claude Code."],
+       res:[{l:"Hooks reference",u:CC+"hooks",k:"docs",n:"Events, matchers and how to block or approve a tool call."},{l:"Claude Code in Action (hooks lessons)",u:SK+"claude-code-in-action",k:"course",n:"Includes enforcing non-negotiable rules and gating on test results."}],
+       qz:[
+        {q:"You want a formatter to run after every file Claude edits. What is the most reliable mechanism?",o:["A line in CLAUDE.md asking Claude to format","A PostToolUse hook that matches edits","Plan mode","A subagent"],a:1,e:"A PostToolUse hook runs your command every time, instead of depending on the model remembering an instruction."},
+        {q:"A rule must never be broken and a violation is costly. Which approach does the exam favor?",o:["Stronger wording in the prompt","More examples in the prompt","A longer CLAUDE.md","Programmatic enforcement such as a hook or permission rule"],a:3,e:"Prompts are probabilistic. When the stakes are high, deterministic enforcement is the safer design."},
+        {q:"You want a turn to be blocked from finishing until the tests pass. What fits best?",o:["Ask for this in CLAUDE.md","A hook that runs the tests and gates the turn on the result","Switch to plan mode","Increase the context window"],a:1,e:"Gating on real test results with a hook is the approach taught for verifying unsupervised work."}
+       ]},
+      {id:"p1e",t:"Build a skill and a subagent for your Jira flow",h:2,dom:["d3","d1"],
+       d:"Turn part of your ticket workflow (for example planning or test writing) into a skill, and delegate one step to a subagent. Notice what context the subagent needs and what it should hand back.",tips:[],
+       res:[{l:"Subagents reference",u:CC+"sub-agents",k:"docs",n:"Frontmatter, tools and when each runs in its own context."},{l:"Introduction to subagents",u:SK+"introduction-to-subagents",k:"course",n:"Short course on designing subagents that report back clearly."},{l:"Skills reference",u:CC+"skills",k:"docs"}],
+       qz:[
+        {q:"What is the main benefit of delegating a task to a subagent?",o:["It runs on a different model by default","It gets its own context window and returns a summary, keeping the main conversation clean","It skips permission checks","It is always faster"],a:1,e:"A subagent works in a separate context and hands back a condensed result, so the main session is not filled with intermediate detail."},
+        {q:"Which design makes a subagent more reliable?",o:["Give it every tool and a loose goal","Define a structured output format, tell it to report obstacles, and limit its tools","Tell it to never ask questions and always finish","Share the full parent transcript with it"],a:1,e:"A clear output format, explicit blocker reporting and a narrow tool set make delegated work predictable."},
+        {q:"Which task is the weakest fit for a subagent?",o:["Exploring a large codebase and summarizing findings","Running a noisy test suite and reporting failures","A two-line typo fix that needs the full conversation context","Reviewing code with fresh eyes"],a:2,e:"Delegation adds overhead. Tiny changes that depend on the existing conversation are better done in the main session."}
+       ]},
+      {id:"p1f",t:"Run Claude Code headless in CI",h:1,dom:["d3"],
+       d:"Try the non-interactive mode in a pipeline such as GitHub Actions. One person who passed specifically studied this, and it fits your deployment work.",tips:[],
+       res:[{l:"Run Claude Code programmatically (headless)",u:CC+"headless",k:"docs",n:"The -p flag, output formats and bare mode."},{l:"Claude Code GitHub Actions",u:CC+"github-actions",k:"docs",n:"Setup, @claude mentions, workflow examples and cost notes."}],
+       qz:[
+        {q:"Which flag runs Claude Code non-interactively from a script?",o:["--watch","-p","--plan","--daemon"],a:1,e:"The -p flag runs a single prompt and exits, and it can be combined with an output format such as JSON."},
+        {q:"In the GitHub Action, how does a teammate ask Claude to work on a pull request?",o:["Mention @claude in an issue or PR comment","Rename the branch to claude","Add a CLAUDE label to the repository","Email the workflow file"],a:0,e:"After setup, tagging @claude in an issue or PR comment triggers the workflow."},
+        {q:"Which practice does the documentation recommend for Claude in CI?",o:["Remove all timeouts so long jobs can finish","Keep CLAUDE.md concise, set timeouts and limit concurrent runs","Disable permissions to avoid prompts","Commit the API key to the workflow file"],a:1,e:"Concise project context, sensible timeouts and concurrency limits control cost and failures. Keys belong in repository secrets."}
+       ]}
+     ]},
+    {id:"p2",title:"API, prompting and structured output",sub:"Build directly on the Claude API",weeks:"Weeks 5 to 8",
+     desc:"Until now your agents were built by your organization. In this phase you call the API yourself and learn how prompts, examples and output formats behave, which is what the prompt engineering domain tests.",
+     items:[
+      {id:"p2a",t:"Course: Building with the Claude API",h:8,dom:["d4","d1"],
+       d:"A long free Anthropic Academy course (people describe it as 8 hours or more) covering the Messages API, system prompts, streaming, tool use, structured output and evaluation. People who passed say the RAG section can be skipped.",tips:["Do the code exercises. Watching alone will not build the judgment the exam tests."],
+       res:[{l:"Building with the Claude API",u:SK+"claude-with-the-anthropic-api",k:"course",n:"Start here."},{l:"Tool use overview",u:PL+"agents-and-tools/tool-use/overview",k:"docs",n:"The request and response round trip for tools."}],
+       qz:[
+        {q:"The API returns stop_reason “tool_use”. What should your application do?",o:["Stop, because the answer is complete","Run the requested tool and send the result back in a tool_result block","Retry the same request","Switch to a larger model"],a:1,e:"The response contains tool_use blocks. Your code executes them and returns tool_result blocks so Claude can continue."},
+        {q:"What does tool_choice with type “auto” mean?",o:["Claude must call a tool every turn","Claude never calls tools","Claude decides on each turn whether to call a tool or answer directly","Your app picks the tool"],a:2,e:"Auto is the default. Claude decides based on the request and the tool descriptions."},
+        {q:"Where does the system prompt go in a Messages API request?",o:["As the first user message","In a request header","Inside the tools array","In the top-level system parameter"],a:3,e:"The system prompt is a separate top-level parameter, not part of the messages list."}
+       ]},
+      {id:"p2b",t:"Practice structured output",h:2,dom:["d4"],
+       d:"Get JSON back that matches a schema, validate it, and retry with feedback when it fails. Try it on something from your own work, such as turning a ticket into a structured test plan.",tips:[],
+       res:[{l:"Structured outputs",u:PL+"build-with-claude/structured-outputs",k:"docs",n:"JSON outputs with output_config.format and the schema limits."},{l:"Strict tool use",u:PL+"agents-and-tools/tool-use/strict-tool-use",k:"docs",n:"Schema-validated tool names and inputs."},{l:"Define tools",u:PL+"agents-and-tools/tool-use/define-tools",k:"docs",n:"How a tool’s input_schema shapes what Claude returns."}],
+       qz:[
+        {q:"Which feature constrains Claude’s output to your schema using constrained decoding?",o:["Setting temperature to 0","Adding “respond in JSON” to the prompt","Structured outputs with output_config.format","Prefilling the first character"],a:2,e:"Structured outputs guarantee schema-compliant JSON, unlike a plain instruction in the prompt."},
+        {q:"An extraction returns a field that fails validation. What is the best design?",o:["Accept it and let downstream code fail","Retry with the original input, the bad output and the specific errors, cap the retries, then fail gracefully","Retry forever","Switch to a smaller model"],a:1,e:"A validation-retry loop with targeted feedback and a hard cap fixes most errors without risking infinite loops."},
+        {q:"You define a tool only so that Claude returns data in a particular shape. Why does that work?",o:["Claude fills the tool’s input as JSON matching its input_schema, and you read it without running anything","Tools always return cached data","Claude executes the tool itself","Tool definitions bypass the context window"],a:0,e:"The tool_use input follows the schema, so it can serve as structured output. Check current docs for how tool_choice behaves on your model."}
+       ]},
+      {id:"p2c",t:"Compare few-shot examples with system prompts",h:2,dom:["d4"],
+       d:"Solve one task both ways and note where each approach breaks down. One person who passed had scored low on this trade-off at scale on their first practice run.",
+       tips:["Be able to say why one approach is a better fix, not just that it works."],
+       res:[{l:"Use examples (multishot prompting)",u:PL+"build-with-claude/prompt-engineering/multishot-prompting",k:"docs",n:"How many examples, how to format them."},{l:"System prompts and roles",u:PL+"build-with-claude/prompt-engineering/system-prompts",k:"docs"},{l:"Be clear and direct",u:PL+"build-with-claude/prompt-engineering/be-clear-and-direct",k:"docs"}],
+       qz:[
+        {q:"How many examples does the documentation suggest for best results?",o:["Exactly one","3 to 5 diverse, relevant examples","At least 50","None, since examples hurt accuracy"],a:1,e:"Three to five relevant, diverse examples, wrapped in example tags, work well for most tasks."},
+        {q:"A classifier gives inconsistent output formats on edge cases. What is the strongest first fix?",o:["Ask it more politely to be consistent","Add diverse examples that include the edge cases and the exact format","Lower the max_tokens value","Remove the system prompt"],a:1,e:"Examples show the exact format and how to handle unusual inputs, which instructions alone convey poorly."},
+        {q:"What is a good use of the system prompt?",o:["Storing API keys","Setting a role and persistent behavior","Replacing tool definitions","Controlling billing"],a:1,e:"A role and standing instructions belong in the system prompt. Even one sentence setting a role changes behavior."}
+       ]},
+      {id:"p2d",t:"Write a small eval set",h:2,dom:["d4","d5"],
+       d:"Collect 10 to 15 test cases for one prompt and check changes against them. The exam asks you to reason about what to measure and how to find the root cause of a failure.",tips:[],
+       res:[{l:"Define success criteria and build evaluations",u:PL+"build-with-claude/develop-tests",k:"docs",n:"Eval design principles and grading methods."},{l:"Define success",u:PL+"build-with-claude/define-success",k:"docs"}],
+       qz:[
+        {q:"Which description fits good success criteria?",o:["Vague, such as “works well”","Specific, measurable and relevant to your use case","Only subjective opinions","Only latency numbers"],a:1,e:"Criteria should be specific and measurable, and tied to what your application actually needs."},
+        {q:"Which test set is the best starting point?",o:["Five easy hand-picked cases","Only perfect inputs","Cases that mirror real traffic and deliberately include edge cases","Only adversarial attacks"],a:2,e:"Evals should reflect the real task distribution, including edge cases such as missing or overly long input."},
+        {q:"Which order of preference for grading methods does the documentation suggest?",o:["Human first, code last","Code-based first when possible, then LLM-based, then human","LLM-based only","Randomly mixed"],a:1,e:"Prefer the fastest, most reliable and most scalable method. Code-based grading is best where it fits, then LLM grading, with human review as a last resort."}
+       ]}
+     ]},
+    {id:"p3",title:"Agents, MCP and reliability",sub:"The heaviest part of the exam",weeks:"Weeks 8 to 11",
+     desc:"Agentic architecture alone is 27% of the exam, and MCP plus reliability add another 33%. This is your biggest gap and deserves the most hands-on time. Build something small and break it on purpose.",
+     items:[
+      {id:"p3a",t:"Course: Introduction to Subagents",h:1,dom:["d1"],
+       d:"Short free Anthropic Academy course on how subagents work, how to create them, and when delegation is worth it. Read the multi-agent research post alongside it, because the exam has a multi-agent research scenario.",tips:[],
+       res:[{l:"Introduction to subagents",u:SK+"introduction-to-subagents",k:"course",n:"Start here."},{l:"How we built our multi-agent research system",u:ENG+"multi-agent-research-system",k:"eng",n:"Closest real-world match to the multi-agent exam scenario."}],
+       qz:[
+        {q:"A lead agent tells subagents only “research the semiconductor shortage”. What problem did Anthropic find with vague instructions like this?",o:["Subagents refuse to start","Subagents misread the task or duplicate each other’s searches","The lead runs out of tokens immediately","Subagents ignore tools"],a:1,e:"Each subagent needs an objective, an output format, guidance on tools and sources, and clear task boundaries."},
+        {q:"What should a subagent return to the lead agent?",o:["Its full transcript","A condensed, distilled summary","Nothing","Only its tool list"],a:1,e:"Returning a distilled summary keeps the lead’s context clean and focused on coordination."},
+        {q:"For which task is a multi-agent system most worth its extra token cost?",o:["A tiny sequential edit with tight dependencies","Breadth-first work with many independent directions and information beyond one context window","A task where every agent needs the same shared context","A single factual lookup"],a:1,e:"Multi-agent systems use far more tokens than single chats, so they pay off on parallelizable, high-value work, and fit poorly when agents share context or depend on each other heavily."}
+       ]},
+      {id:"p3b",t:"Course: Introduction to Model Context Protocol",h:2,dom:["d2"],
+       d:"Free Anthropic Academy course on building MCP servers and clients in Python with the three core primitives: tools, resources and prompts. You already use MCP tools, so focus on how servers expose them.",tips:[],
+       res:[{l:"Introduction to Model Context Protocol",u:SK+"introduction-to-model-context-protocol",k:"course",n:"Start here."},{l:"MCP architecture overview",u:MCP+"architecture",k:"docs",n:"Hosts, clients, servers, transports."},{l:"Understanding MCP servers",u:MCP+"server-concepts",k:"docs",n:"Tools, resources and prompts, and who controls each."}],
+       qz:[
+        {q:"Which three core primitives can an MCP server expose?",o:["Agents, memories and hooks","Tools, resources and prompts","Models, tokens and sessions","Skills, plugins and commands"],a:1,e:"Tools are actions, resources are context data, and prompts are reusable templates."},
+        {q:"Which MCP primitive is user-controlled and needs explicit invocation, such as a slash command?",o:["Tools","Resources","Prompts","Notifications"],a:2,e:"Prompts are user-controlled templates. Tools are model-controlled and resources are application-driven."},
+        {q:"How do local and remote MCP servers typically connect?",o:["Local servers use stdio and typically serve one client, remote servers use streamable HTTP and can serve many","Both always use stdio","Local servers use HTTP and remote use stdio","Only remote servers exist"],a:0,e:"Local servers commonly use the STDIO transport for a single client, while remote servers use Streamable HTTP for many clients."}
+       ]},
+      {id:"p3c",t:"Course: MCP, advanced topics",h:2,dom:["d2"],
+       d:"Free Anthropic Academy follow-up covering sampling, notifications, file system access and transports for production MCP servers.",tips:[],
+       res:[{l:"Model Context Protocol: advanced topics",u:SK+"model-context-protocol-advanced-topics",k:"course",n:"Start here."},{l:"MCP in Claude Code",u:CC+"mcp",k:"docs",n:"Scopes, project-shared servers and how tools load."}],
+       qz:[
+        {q:"A server author wants a language model’s help without bundling an LLM SDK in the server. Which MCP capability fits?",o:["Sampling","Resource subscriptions","Logging","Roots"],a:0,e:"Sampling lets the server ask the client to run a model completion, so the server stays model-independent."},
+        {q:"A server’s available tools change at runtime. How can it tell connected clients?",o:["Restart the host application","Send a tool-list change notification","Edit the client’s config file","Nothing, clients always poll"],a:1,e:"Servers can send notifications so clients refresh what is available."},
+        {q:"A server needs the user to confirm a destructive action. Which client capability supports that?",o:["Sampling","Logging","Resources","Elicitation"],a:3,e:"Elicitation lets a server request additional information or confirmation from the user."}
+       ]},
+      {id:"p3d",t:"Build a tool-using agent loop",h:3,dom:["d1"],
+       d:"Use the API or the Agent SDK to build a small agent that calls tools in a loop. Handle tool results and loop termination yourself at least once, so the loop stops being a black box.",
+       tips:["A good project: an agent that reads a Jira ticket and proposes a test plan."],
+       res:[{l:"Building effective agents",u:"https://www.anthropic.com/research/building-effective-agents",k:"eng",n:"Workflows versus agents. Read this before you build."},{l:"Handle tool calls",u:PL+"agents-and-tools/tool-use/handle-tool-calls",k:"docs",n:"Parsing tool_use and formatting results and errors."},{l:"Stop reasons",u:PL+"build-with-claude/handling-stop-reasons",k:"docs"},{l:"Agent SDK overview",u:CC+"agent-sdk",k:"docs",n:"When to use the SDK instead of the raw API."},{l:"How the agent loop works",u:PL+"agent-sdk/agent-loop",k:"docs"}],
+       qz:[
+        {q:"In a hand-written agent loop, when should you stop calling the API?",o:["After exactly three calls","When the response no longer asks for a tool call, or when your iteration or time budget is reached","When the model says “thinking”","Never"],a:1,e:"Loop until Claude stops requesting tools, but always add hard limits so a loop cannot run forever."},
+        {q:"Why do production agents need bounded loops?",o:["To reduce prompt length","Because the API requires a maximum","To cap runaway cost and time with iteration, time and token limits plus clear termination","To improve JSON validity"],a:2,e:"Hard limits and explicit termination conditions keep an agent from running away."},
+        {q:"You want built-in tools, hooks and sessions without writing the tool loop yourself. What fits?",o:["The Messages API alone","A prompt template","The Agent SDK","A static workflow"],a:2,e:"The Agent SDK runs the agent loop for you, while the Messages API leaves the loop to your code."}
+       ]},
+      {id:"p3e",t:"Connect an MCP server and write tool descriptions",h:2,dom:["d2"],
+       d:"Attach an MCP server to your agent, then write or improve tool descriptions. Notice how description quality changes which tool the model picks. People who have used the API but never worked with MCP servers tend to lose points here.",tips:[],
+       res:[{l:"Writing effective tools for agents",u:ENG+"writing-tools-for-agents",k:"eng",n:"Best single read for the tool design domain."},{l:"Define tools",u:PL+"agents-and-tools/tool-use/define-tools",k:"docs",n:"Description length, consolidation and namespacing."},{l:"Understanding MCP servers",u:MCP+"server-concepts",k:"docs"},{l:"MCP in Claude Code",u:CC+"mcp",k:"docs"}],
+       qz:[
+        {q:"Which tool description helps Claude choose correctly?",o:["“Gets data”","A few sentences covering what it does, when to use it, what it returns and its limits","The function’s source code","Only the parameter names"],a:1,e:"Detailed descriptions are the biggest factor in tool selection. The docs suggest at least three to four sentences."},
+        {q:"An agent often picks the wrong tool among many overlapping ones. What is the best first fix?",o:["Add more similar tools","Consolidate overlapping tools, namespace them and sharpen the descriptions","Raise the temperature","Remove the system prompt"],a:1,e:"Fewer, clearer tools with distinct purposes reduce ambiguity. If a human cannot say which tool applies, the agent cannot either."},
+        {q:"A tool returns an entire database row with opaque internal IDs, and the agent gets confused. What helps?",o:["Return only the fields needed, using stable, meaningful identifiers","Return more fields","Hide errors","Use shorter tool names only"],a:0,e:"Token-efficient, high-signal responses with semantic identifiers help the agent reason about its next step."}
+       ]},
+      {id:"p3f",t:"Break it on purpose",h:2,dom:["d5","d2"],
+       d:"Make a tool fail, let the context grow too long, and force a wrong output format. For each failure, write down the architectural fix, not just a prompt tweak.",
+       tips:["This is the best preparation for the scenario questions."],
+       res:[{l:"Effective context engineering for AI agents",u:"https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",k:"eng",n:"Compaction, note-taking and subagents for long tasks."},{l:"Claude API errors",u:PL+"api/errors",k:"docs",n:"Status codes and which ones to retry."}],
+       qz:[
+        {q:"A tool times out in a customer support agent. What is the best behavior?",o:["Invent a plausible answer","Return a structured error, retry within a limit, then degrade gracefully or escalate","Retry forever","Ignore the tool next time"],a:1,e:"Failures should be surfaced clearly, retried within limits, and then handled by a fallback or escalation, never hidden."},
+        {q:"A long task has clear milestones and the context is filling up. Which technique fits well?",o:["Compaction or notes at the milestones","Doubling max_tokens","Deleting the tools","Switching to few-shot"],a:0,e:"Summarizing or noting progress at milestones keeps what matters while freeing space."},
+        {q:"Output sometimes arrives in the wrong format. What is the more robust fix?",o:["Add “please be careful” to the prompt","Use structured outputs or schema validation with a bounded retry","Lower the temperature to zero only","Ignore bad outputs"],a:1,e:"Enforce the format with constrained output or validation, rather than relying on wording."}
+       ]},
+      {id:"p3g",t:"Study orchestration patterns",h:1.5,dom:["d1","d5"],
+       d:"Coordinator and subagent designs, task decomposition, hand-offs and escalation. A principle the exam rewards: use deterministic controls for high-stakes steps, choose proportionate fixes, and trace problems to their root cause.",tips:[],
+       res:[{l:"Building effective agents",u:"https://www.anthropic.com/research/building-effective-agents",k:"eng",n:"Prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer."},{l:"How we built our multi-agent research system",u:ENG+"multi-agent-research-system",k:"eng"},{l:"Agent SDK subagents",u:CC+"agent-sdk/subagents",k:"docs"},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Scenario-to-domain mapping."}],
+       qz:[
+        {q:"A task splits cleanly into fixed steps. What does Anthropic’s guidance suggest?",o:["Build a fully autonomous agent","Use a simple workflow such as prompt chaining, and add complexity only if needed","Use five subagents","Fine-tune a model"],a:1,e:"Start with the simplest solution. Predefined code paths give predictability for well-defined tasks."},
+        {q:"A coding change may touch an unknown number of files. Which pattern fits?",o:["Parallelization with fixed sections","Routing","Orchestrator-workers, where a central model decides the subtasks","A single prompt"],a:2,e:"When subtasks cannot be predicted in advance, an orchestrator that decides them dynamically is the better fit."},
+        {q:"Policy says refunds over a threshold need human approval. What is the most reliable enforcement?",o:["A sentence in the system prompt","A programmatic check that blocks the action and escalates","Few-shot examples","A longer context window"],a:1,e:"High-stakes rules should be enforced in code. Prompt instructions can be missed."}
+       ]},
+      {id:"p3h",t:"Add retries and prompt caching to an API wrapper",h:1.5,dom:["d5"],
+       d:"Wrap your API calls with exponential backoff and jitter, honor the retry-after header on rate limits, log request IDs, and add prompt caching for the stable prefix (tools, system prompt, examples). Add a simple circuit breaker around a flaky tool.",
+       tips:["This is a small build that touches the reliability domain directly."],
+       res:[{l:"Claude API errors",u:PL+"api/errors",k:"docs",n:"What 429 and 529 mean and how the SDK retries."},{l:"Prompt caching",u:PL+"build-with-claude/prompt-caching",k:"docs",n:"Cache breakpoints, TTLs and how to structure prompts."},{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"See the context and reliability section."}],
+       qz:[
+        {q:"The API returns 429 with a retry-after header. What is the best response?",o:["Retry immediately in a tight loop","Wait as indicated, then retry with exponential backoff and jitter","Fail permanently","Send the request twice"],a:1,e:"Respect retry-after and back off. The official SDKs already retry transient failures this way by default."},
+        {q:"How should you structure a prompt to get the most from prompt caching?",o:["Put variable content first and static content last","Put static content such as tools, system prompt and examples first, then the variable part","Randomize the order","Caching does not depend on order"],a:1,e:"Caching matches prompt prefixes, so stable content must come first and the changing part last."},
+        {q:"What does a circuit breaker do in a multi-step agent?",o:["Encrypts tool calls","Stops calls to a repeatedly failing dependency for a while to prevent cascading failures","Compresses the context","Chooses the model"],a:1,e:"After repeated failures it temporarily stops sending requests, which protects the rest of the workflow."}
+       ]}
+     ]},
+    {id:"p4",title:"Exam readiness",sub:"Practice under exam conditions",weeks:"Weeks 11 to 14",
+     desc:"The exam is scenario-based: 60 questions in 120 minutes, with 720 out of 1000 to pass. This phase turns what you learned into exam judgment, and checks that you are ready before you book.",
+     items:[
+      {id:"p4a",t:"Partner Academy CCAR-F prep course",h:3,dom:["d1","d2","d3","d4","d5"],
+       d:"Certification prep courses are available in the Anthropic Partner Academy, and your organization’s partner status should give you access. One person who passed says the Architect prep is longer than the others, with videos that are comfortable to watch at 1.5x speed.",
+       tips:["Your partner account may show the same courses grouped into a Claude Architect learning path."],
+       res:[Object.assign({n:"Certification prep and exam rules."},FAQ),{l:"Partner Academy: all courses",u:"https://anthropic-partners.skilljar.com/page/all-courses",k:"portal"}],
+       qz:[
+        {q:"An agent hallucinates confidently in production. Which fix is architectural?",o:["Add “do not hallucinate” to the prompt","Ground answers with retrieval or tools and add a verification step","Raise the temperature","Shorten the system prompt"],a:1,e:"The exam favors root-cause fixes such as grounding and verification over wording tweaks."},
+        {q:"An agent keeps choosing the wrong tool because two descriptions overlap. What is the proportionate first fix?",o:["Fine-tune a model","Rewrite and differentiate the tool descriptions","Add a second agent to arbitrate","Remove all tools"],a:1,e:"Start with the cheapest fix that addresses the root cause. Clearer descriptions often resolve selection errors."},
+        {q:"Which principle shows up most across the exam’s scenarios?",o:["Prefer deterministic enforcement over prompt-only rules when stakes are high","Always use the largest model","Avoid tools","Use one huge prompt"],a:0,e:"This is repeatedly cited as the most tested idea: programmatic enforcement over prompt-based enforcement."}
+       ]},
+      {id:"p4b",t:"Work through the guide’s exercises and six scenarios",h:2,dom:["d1","d2","d3","d4","d5"],
+       d:"Do the preparation exercises in the official guide and think through each of the six scenarios. For each one, ask which domains it pulls from.",tips:[],
+       res:[Object.assign({n:"Official guide and exercises."},FAQ),{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Which scenario tests which domain."},{l:"How to pass the Architect exam",u:"https://claudecertificationguide.com/blog/how-to-pass-claude-certified-architect-exam",k:"comm"},{l:"Exam details and scenarios",u:"https://amitgambhir.github.io/claude-certified-architect-guide/exam-info",k:"comm"}],
+       qz:[
+        {q:"Which scenario most directly tests structured extraction and validation-retry?",o:["Customer Support Resolution Agent","Structured Data Extraction","Multi-Agent Research System","Claude Code for CI/CD"],a:1,e:"Structured Data Extraction is the direct test of schemas, tool use and validation-retry loops."},
+        {q:"Which scenario most directly tests coordinator and subagent design for parallel research?",o:["Developer Productivity with Claude","Structured Data Extraction","Multi-Agent Research System","Code Generation with Claude Code"],a:2,e:"The multi-agent research scenario centers on decomposing work across subagents and aggregating results."},
+        {q:"How many of the six scenarios appear in one sitting?",o:["All six","Four, drawn at random","Two, chosen by you","One"],a:1,e:"Four of the six are drawn at random."}
+       ]},
+      {id:"p4c",t:"Timed practice exam 1 (baseline)",h:1.5,dom:[],
+       d:"Take a full practice exam under timed conditions and treat the score as a baseline, not a verdict. One person who passed scored 677 on their first cold attempt and reached 910 after a focused study sprint.",
+       tips:["For every question, work out why each wrong option is worse."],
+       res:[{l:"CCAR-F study guide and practice exams",u:"https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",k:"prac",n:"Independent practice material. Not official."},{l:"Exam loop practice tests",u:"https://www.udemy.com/course/cca-f-claude-certified-architect-foundations-exam-loop/",k:"prac",n:"Independent, scenario-style practice."},{l:"Community study guide and mock exams",u:"https://claudecertificationguide.com/",k:"prac",n:"Free timed mocks. Not official."}],
+       qz:[
+        {q:"The real exam has 60 questions in 120 minutes. Roughly how long per question?",o:["30 seconds","About 2 minutes","5 minutes","10 minutes"],a:1,e:"That averages two minutes each, which leaves a little time to flag and revisit hard items."},
+        {q:"What should you do with your first practice score?",o:["Treat it as a final prediction","Use it as a baseline and map each miss to a domain","Ignore it","Memorize the answers"],a:1,e:"A baseline shows where to study. Understanding why wrong options are worse transfers to new questions."},
+        {q:"What is a sensible pacing strategy reported by people who passed?",o:["Answer easy questions first and flag complex ones for review","Spend ten minutes on each hard question","Skip every scenario question","Change answers repeatedly"],a:0,e:"Securing the easier points first, then returning to flagged items, uses time well."}
+       ]},
+      {id:"p4d",t:"Fix gaps by domain",h:1,dom:[],
+       d:"Group your wrong answers by domain and go back to the matching phase for the weakest one. Spend the time where the weights are highest.",tips:[],
+       res:[{l:"Breaking down the five domains",u:"https://ogkranthi.github.io/claude-certified-architect-domains.html",k:"comm",n:"Concepts and study tips per domain."},{l:"Community study hub",u:"https://github.com/sarveshtalele/claude-architect-exam-guide",k:"comm",n:"Collected links and notes."},{l:"CCA study system and cheat sheets",u:"https://github.com/flexappdev/cca",k:"comm",n:"Cheat sheets and notes."}],
+       qz:[
+        {q:"A missed question was about validation-retry for extraction. Which domain is that?",o:["Agentic architecture","Prompt engineering and structured output","Claude Code configuration","Context management and reliability"],a:1,e:"Schema validation and retry patterns belong to prompt engineering and structured output."},
+        {q:"A missed question was about circuit breakers and backoff. Which domain is that?",o:["Tool design and MCP","Prompting and structured output","Context management and reliability","Claude Code configuration"],a:2,e:"Retries, rate limits, circuit breakers and graceful degradation sit in the reliability domain."},
+        {q:"A missed question was about hooks and CLAUDE.md. Which domain is that?",o:["Claude Code configuration and workflows","Agentic architecture","Tool design and MCP","Prompting"],a:0,e:"Hooks, memory files, permission modes and plan mode are Claude Code configuration topics."}
+       ]},
+      {id:"p4e",t:"Timed practice exam 2",h:1.5,dom:[],
+       d:"Repeat under the same conditions. As a rule of thumb (my suggestion, not an official figure), book the exam once you score comfortably above 720 on timed practice.",tips:[],
+       res:[{l:"CCAR-F study guide and practice exams",u:"https://tutorialsdojo.com/ccar-f-claude-certified-architect-foundations-study-guide/",k:"prac",n:"Not official."},{l:"Community study guide and mock exams",u:"https://claudecertificationguide.com/",k:"prac",n:"Not official."}],
+       qz:[
+        {q:"Does a scaled score of 720 mean you answered 72% of the questions correctly?",o:["Yes, exactly","Not necessarily, because the raw-to-scaled conversion is not published","Only on scenario questions","Only in the second attempt"],a:1,e:"720 is a scaled score. Anthropic does not publish the conversion, so do not translate it into a raw percentage."},
+        {q:"What does the score report give you after the exam?",o:["Only pass or fail","A pass or fail result, a scaled score and percent-correct by domain","Your exact answers","Nothing until a retake"],a:1,e:"You get a pass or fail verdict, a scaled score and percent-correct by domain, which helps plan a retake if needed."},
+        {q:"A question says to select two answers. What should you do?",o:["Select exactly two","Select as many as seem right","Select one only","Select none"],a:0,e:"Each item states how many answers to choose. Follow it exactly."}
+       ]},
+      {id:"p4f",t:"Book and sit the exam",h:0,dom:[],
+       d:"Book through Pearson VUE. The exam is 120 minutes. Flag hard questions, answer the easier ones first, and use any time left for a second pass.",tips:["The credential lasts 12 months, and renewing on time is free."],
+       res:[Object.assign({n:"Booking and test-day policies."},PEARSON),FAQ],
+       qz:[
+        {q:"How long does the credential remain valid?",o:["12 months","3 years","Forever","30 days"],a:0,e:"The credential lasts 12 months, and renewing on time is reported to be free."},
+        {q:"When do results usually arrive?",o:["Instantly on screen","Possibly a few days later","Only after 6 months","Never by email"],a:1,e:"One person who passed waited from Saturday to Tuesday for their result, so do not expect an instant answer."},
+        {q:"What is the exam format?",o:["10 questions in 30 minutes","60 scenario-based questions in 120 minutes","200 questions in 4 hours","A take-home project"],a:1,e:"CCAR-F has 60 scenario-based questions in 120 minutes."}
+       ]}
+     ]}
+  ];
+
+  var KEY="ccarf-roadmap-v1", HKEY="ccarf-hpw-v1", QKEY="ccarf-quiz-v1";
+  var LABEL={todo:"Not started",doing:"In progress",done:"Done"};
+  var state={}, qstate={}, hpw=4;
+  try{
+    var s=localStorage.getItem(KEY); if(s){var o=JSON.parse(s); if(o&&typeof o==="object") state=o;}
+    var h=localStorage.getItem(HKEY); if(h&&Number(h)>0) hpw=Number(h);
+    var qq=localStorage.getItem(QKEY); if(qq){var qo=JSON.parse(qq); if(qo&&typeof qo==="object") qstate=qo;}
+  }catch(e){}
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(state)); localStorage.setItem(HKEY,String(hpw)); }catch(e){} }
+  function qsave(){ try{ localStorage.setItem(QKEY,JSON.stringify(qstate)); }catch(e){} }
+  function st(id){ return state[id]||"todo"; }
+
+  var ITEM={}, PH={};
+  PHASES.forEach(function(p){ PH[p.id]=p; p.items.forEach(function(it){ it.phase=p; ITEM[it.id]=it; }); });
+
+  function icon(s){
+    if(s==="done") return '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="c-fill" cx="11" cy="11" r="9.5"/><path class="c-tick" d="M6.5 11.5l3 3 6-6.5" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    if(s==="doing") return '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="c-ring" cx="11" cy="11" r="8.5" fill="none" stroke-width="2"/><path class="c-fill" d="M11 4.5a6.5 6.5 0 0 1 0 13z"/></svg>';
+    return '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle class="c-ring" cx="11" cy="11" r="8.5" fill="none" stroke-width="2"/></svg>';
+  }
+  function fmtH(n){ return (Math.round(n*10)/10).toString(); }
+  function mk(tag,cls){ var e=document.createElement(tag); if(cls) e.className=cls; return e; }
+  function esc(t){ return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+  var tree=document.getElementById("tree");
+  var refs={}, prefs={};
+
+  PHASES.forEach(function(p){
+    var sec=mk("section","phase");
+    var head=mk("div","phase-head");
+    head.appendChild(mk("span","conn"));
+    var pb=mk("button","node phase-node"); pb.type="button"; pb.dataset.id=p.id;
+    var total=p.items.reduce(function(a,i){return a+i.h;},0);
+    pb.innerHTML='<div><h2></h2><div class="sub"></div></div><div class="pbar"><i></i></div><div class="row"><span class="cnt"></span><span class="wk"></span></div>';
+    pb.querySelector("h2").textContent=p.title;
+    pb.querySelector(".sub").textContent=p.sub;
+    pb.querySelector(".wk").textContent=p.weeks+", about "+fmtH(total)+" h";
+    head.appendChild(pb);
+    sec.appendChild(head);
+    prefs[p.id]={btn:pb,bar:pb.querySelector(".pbar>i"),cnt:pb.querySelector(".cnt")};
+    pb.addEventListener("click",function(){ openPanel(p.id,pb); });
+
+    var br=mk("div","branches");
+    p.items.forEach(function(it,idx){
+      var cell=mk("div","branch "+(idx%2===0?"l":"r"));
+      cell.appendChild(mk("span","conn"));
+      var b=mk("button","node topic"); b.type="button"; b.dataset.id=it.id;
+      b.innerHTML='<span class="ico"></span><span class="txt"><span class="t"></span><span class="m"><span class="hh"></span> <em class="ss"></em> <span class="qb"></span></span></span>';
+      b.querySelector(".t").textContent=it.t;
+      b.querySelector(".hh").textContent= it.h>0 ? fmtH(it.h)+" h" : "Exam day";
+      cell.appendChild(b);
+      br.appendChild(cell);
+      refs[it.id]={btn:b,ico:b.querySelector(".ico"),ss:b.querySelector(".ss"),qb:b.querySelector(".qb")};
+      b.addEventListener("click",function(){ openPanel(it.id,b); });
+    });
+    sec.appendChild(br);
+    tree.appendChild(sec);
+  });
+
+  var sSteps=document.getElementById("sSteps"), sLeft=document.getElementById("sLeft"),
+      sEta=document.getElementById("sEta"), sEtaLbl=document.getElementById("sEtaLbl"),
+      bar=document.getElementById("bar"), barFill=document.getElementById("barFill");
+
+  function update(){
+    var steps=0, done=0, rem=0;
+    PHASES.forEach(function(p){
+      var d=0, active=0;
+      p.items.forEach(function(it){
+        var s=st(it.id); steps++;
+        if(s==="done"){ done++; d++; } else { rem += (s==="doing") ? it.h/2 : it.h; }
+        if(s!=="todo") active++;
+        var r=refs[it.id];
+        r.btn.dataset.status=s;
+        r.ico.innerHTML=icon(s);
+        r.ss.textContent = s==="todo" ? "" : LABEL[s];
+        var qr=qstate[it.id];
+        r.qb.textContent = qr ? "Quiz "+qr.s+"/"+qr.t : "";
+        r.btn.setAttribute("aria-label", it.t+", "+(it.h>0?fmtH(it.h)+" hours":"exam day")+", "+LABEL[s]+(qr?", quiz "+qr.s+" of "+qr.t:""));
+      });
+      var pr=prefs[p.id];
+      pr.btn.dataset.status = d===p.items.length ? "done" : (active>0 ? "doing" : "todo");
+      pr.bar.style.width=(d/p.items.length*100)+"%";
+      pr.cnt.textContent=d+" of "+p.items.length+" done";
+      pr.btn.setAttribute("aria-label", p.title+", "+d+" of "+p.items.length+" steps done");
+    });
+    sSteps.textContent=done+" of "+steps;
+    sLeft.textContent=fmtH(rem)+" h";
+    var pct=Math.round(done/steps*100);
+    barFill.style.width=pct+"%";
+    bar.setAttribute("aria-valuenow",String(pct));
+    if(done===steps){
+      sEta.textContent="Ready"; sEtaLbl.textContent="to book the exam";
+    } else {
+      var days=Math.ceil(rem/hpw*7);
+      var d2=new Date(Date.now()+days*86400000);
+      sEta.textContent=d2.toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"});
+      sEtaLbl.textContent="estimated finish at "+hpw+" h a week";
+    }
+  }
+
+  var hpwSel=document.getElementById("hpw");
+  hpwSel.value=String(hpw);
+  if(hpwSel.value!==String(hpw)){ var op=document.createElement("option"); op.value=String(hpw); op.textContent=hpw+" hours"; hpwSel.appendChild(op); hpwSel.value=String(hpw); }
+  hpwSel.addEventListener("change",function(){ hpw=Number(hpwSel.value)||4; save(); update(); });
+
+  var resetBtn=document.getElementById("reset"), resetT=null;
+  resetBtn.addEventListener("click",function(){
+    if(resetBtn.dataset.armed==="1"){
+      state={}; qstate={}; save(); qsave(); update(); disarm(); closePanel();
+    } else {
+      resetBtn.dataset.armed="1"; resetBtn.textContent="Select again to clear progress and quiz scores";
+      resetT=setTimeout(disarm,4000);
+    }
+  });
+  function disarm(){ resetBtn.dataset.armed="0"; resetBtn.textContent="Reset progress"; if(resetT){clearTimeout(resetT);resetT=null;} }
+
+  /* panel */
+  var panel=document.getElementById("panel"), scrim=document.getElementById("scrim"),
+      body=document.getElementById("pBody"), closeBtn=document.getElementById("pClose"), lastTrigger=null;
+
+  function openPanel(id,trigger){
+    if(trigger) lastTrigger=trigger;
+    var it=ITEM[id];
+    if(it) renderItem(it); else renderPhase(PH[id]);
+    panel.classList.add("open"); scrim.classList.add("open");
+    panel.scrollTop=0;
+    setTimeout(function(){ try{ closeBtn.focus(); }catch(e){} },30);
+  }
+  function closePanel(){
+    panel.classList.remove("open"); scrim.classList.remove("open");
+    if(lastTrigger){ try{ lastTrigger.focus(); }catch(e){} }
+  }
+  closeBtn.addEventListener("click",closePanel);
+  scrim.addEventListener("click",closePanel);
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape" && panel.classList.contains("open")) closePanel(); });
+
+  function setStatus(id,v){
+    if(v==="todo") delete state[id]; else state[id]=v;
+    save(); update();
+    var btns=body.querySelectorAll(".seg button");
+    Array.prototype.forEach.call(btns,function(x){ x.setAttribute("aria-checked", String(x.dataset.val===v)); });
+  }
+
+  function renderItem(it){
+    var html='<h2 id="pTitle">'+esc(it.t)+'</h2><div class="p-meta"><span>'+(it.h>0?"About "+fmtH(it.h)+" h":"Exam day")+'</span><span>'+esc(it.phase.title)+'</span>';
+    it.dom.forEach(function(k){ html+='<span>Domain '+DOM[k].i+": "+esc(DOM[k].n)+" ("+DOM[k].w+"%)</span>"; });
+    html+='</div>';
+    html+='<h3 id="segLbl">Your progress</h3><div class="seg" role="radiogroup" aria-labelledby="segLbl">';
+    ["todo","doing","done"].forEach(function(v){
+      html+='<button type="button" role="radio" data-val="'+v+'" aria-checked="'+(st(it.id)===v)+'">'+LABEL[v]+'</button>';
+    });
+    html+='</div>';
+    html+='<p>'+esc(it.d)+'</p>';
+    if(it.res&&it.res.length){
+      html+='<h3>Learn from</h3><ul class="res">';
+      it.res.forEach(function(r){
+        html+='<li><a href="'+esc(r.u)+'" target="_blank" rel="noopener noreferrer"><span class="rl">'+esc(r.l)+(r.n?'<span class="rn">'+esc(r.n)+'</span>':'')+'</span><span class="rk">'+esc(KIND[r.k]||"Link")+'</span></a></li>';
+      });
+      html+='</ul><p class="res-note">Opens in a new tab. Official sources are listed first where they exist.</p>';
+    }
+    if(it.tips&&it.tips.length){ html+='<h3>Worth knowing</h3><ul>'; it.tips.forEach(function(t){html+='<li>'+esc(t)+'</li>';}); html+='</ul>'; }
+    html+='<h3>Check your understanding</h3><div class="qz" id="qzHost"></div>';
+    body.innerHTML=html;
+
+    var btns=body.querySelectorAll(".seg button");
+    Array.prototype.forEach.call(btns,function(b){
+      b.addEventListener("click",function(){ setStatus(it.id,b.dataset.val); });
+    });
+    mountQuiz(it, body.querySelector("#qzHost"));
+  }
+
+  function mountQuiz(it, host){
+    var qs=it.qz||[], i=0, score=0, answered=false;
+    if(!qs.length){ host.textContent="No quiz for this step."; return; }
+
+    function intro(){
+      var best=qstate[it.id];
+      host.innerHTML='<p class="qz-intro">'+qs.length+' short scenario questions. They are original practice questions, not from the real exam.'+(best?' Your best score: '+best.s+' of '+best.t+'.':'')+'</p><div class="qz-actions"><button type="button" class="btn" id="qzStart">'+(best?'Retake quiz':'Start quiz')+'</button></div>';
+      host.querySelector("#qzStart").addEventListener("click",function(){ i=0; score=0; question(); });
+    }
+
+    function question(){
+      var q=qs[i]; answered=false;
+      host.innerHTML='<div class="qz-head">Question '+(i+1)+' of '+qs.length+'</div><p class="qz-q" id="qzq"></p><div class="qz-opts" role="radiogroup" aria-labelledby="qzq"></div><div class="qz-fb" aria-live="polite"></div><div class="qz-actions"></div>';
+      host.querySelector("#qzq").textContent=q.q;
+      var box=host.querySelector(".qz-opts");
+      var order=q.o.map(function(_,k){ return k; });
+      for(var x=order.length-1;x>0;x--){ var y=Math.floor(Math.random()*(x+1)); var tmp=order[x]; order[x]=order[y]; order[y]=tmp; }
+      order.forEach(function(k){
+        var b=mk("button","qz-opt"); b.type="button";
+        b.setAttribute("role","radio"); b.setAttribute("aria-checked","false");
+        b.dataset.k=String(k);
+        b.textContent=q.o[k];
+        b.addEventListener("click",function(){ pick(k); });
+        box.appendChild(b);
+      });
+    }
+
+    function pick(k){
+      if(answered) return; answered=true;
+      var q=qs[i], ok=(k===q.a);
+      if(ok) score++;
+      var opts=host.querySelectorAll(".qz-opt");
+      Array.prototype.forEach.call(opts,function(b){
+        var kk=Number(b.dataset.k);
+        b.disabled=true;
+        if(kk===q.a) b.classList.add("ok");
+        else if(kk===k) b.classList.add("no");
+        else b.classList.add("dim");
+        b.setAttribute("aria-checked", String(kk===k));
+      });
+      var fb=host.querySelector(".qz-fb");
+      fb.innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="no">Not quite.</b> ')+esc(q.e);
+      var act=host.querySelector(".qz-actions");
+      var nx=mk("button","btn"); nx.type="button";
+      nx.textContent = (i===qs.length-1) ? "See result" : "Next question";
+      nx.addEventListener("click",function(){ if(i===qs.length-1) finish(); else { i++; question(); } });
+      act.appendChild(nx);
+      try{ nx.focus(); }catch(e){}
+    }
+
+    function finish(){
+      var prev=qstate[it.id];
+      if(!prev || score>=prev.s || prev.t!==qs.length){ qstate[it.id]={s:score,t:qs.length}; qsave(); update(); }
+      var pass = score>=Math.ceil(qs.length*2/3);
+      var msg = score===qs.length ? "Solid. You have this one." : (pass ? "Good. Re-read the explanations for anything you missed." : "Worth another pass through the resources before moving on.");
+      host.innerHTML='<div class="qz-head">Result</div><div class="qz-score">'+score+' of '+qs.length+'</div><p>'+esc(msg)+'</p><div class="qz-actions"></div>';
+      var act=host.querySelector(".qz-actions");
+      if(pass && st(it.id)!=="done"){
+        var d=mk("button","btn"); d.type="button"; d.textContent="Mark step done";
+        d.addEventListener("click",function(){ setStatus(it.id,"done"); d.remove(); });
+        act.appendChild(d);
+      }
+      var rt=mk("button","btn alt"); rt.type="button"; rt.textContent="Retake quiz";
+      rt.addEventListener("click",function(){ i=0; score=0; question(); });
+      act.appendChild(rt);
+    }
+
+    intro();
+  }
+
+  function renderPhase(p){
+    var total=p.items.reduce(function(a,i){return a+i.h;},0);
+    var html='<h2 id="pTitle">'+esc(p.title)+'</h2><div class="p-meta"><span>'+esc(p.weeks)+'</span><span>About '+fmtH(total)+' h</span></div><p>'+esc(p.desc)+'</p><h3>Steps in this phase</h3><ul class="steps">';
+    p.items.forEach(function(it){
+      var qr=qstate[it.id];
+      html+='<li><button type="button" data-id="'+it.id+'" data-status="'+st(it.id)+'"><span>'+esc(it.t)+'</span><small>'+LABEL[st(it.id)]+(qr?", quiz "+qr.s+"/"+qr.t:"")+'</small></button></li>';
+    });
+    html+='</ul>';
+    body.innerHTML=html;
+    Array.prototype.forEach.call(body.querySelectorAll(".steps button"),function(b){
+      b.addEventListener("click",function(){ openPanel(b.dataset.id,lastTrigger); });
+    });
+  }
+
+  update();
+})();
+</script>
+</body>
+</html>
